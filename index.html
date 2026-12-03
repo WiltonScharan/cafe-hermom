@@ -359,6 +359,7 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
       <button data-act="exportVendas"><span data-icon="download"></span>Exportar vendas (CSV)</button>
       <button data-act="backup"><span data-icon="download"></span>Baixar backup</button>
       <button data-act="importar"><span data-icon="upload"></span>Importar backup</button>
+      <button data-act="zerar"><span data-icon="trash"></span>Zerar dados</button>
       <button data-act="sair" class="fb-only hidden"><span data-icon="logout"></span>Sair</button>
     </div>
   </aside>
@@ -1310,6 +1311,34 @@ const A = {
     ...[...state.vendas].sort((a, b) => a.data.localeCompare(b.data)).flatMap(v => (v.itens || []).map(i => [fmtD(v.data), v.tipo === 'fiado' ? 'A receber' : 'À vista', v.cliente, i.nome, i.qtd, numBR(i.precoUnit), numBR(i.total), v.status === 'pago' ? 'Pago' : 'Em aberto', v.formaPagamento, fmtD(v.pagoEm)]))]), 'text/csv'),
   backup: () => baixar(`backup-cafe-hermom-${hoje()}.json`, JSON.stringify({ app: 'cafe-hermom', versao: 1, exportadoEm: agora(), ...state }, null, 1), 'application/json'),
   importar: () => $('#importFile').click(),
+  zerar: () => {
+    const nV = state.vendas.length, nP = state.produtos.length, nL = state.lotes.length;
+    modal({
+      title: 'Zerar dados', sub: 'Isso não pode ser desfeito. Se quiser guardar uma cópia, use antes “Baixar backup”.',
+      body: `<div class="row">
+        <label class="fs" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="zTipo" value="vendas" checked style="margin-top:4px">
+          <div><b>Só o histórico de vendas</b><div class="small muted">Apaga ${plural(nV, 'venda', 'vendas')} e lançamentos a receber. Zera as Métricas e o Painel. Os produtos e o estoque continuam.</div></div></div></label>
+        <label class="fs" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="zTipo" value="tudo" style="margin-top:4px">
+          <div><b>Tudo</b><div class="small muted">Apaga ${plural(nP, 'produto', 'produtos')}, ${plural(nL, 'compra', 'compras')} e ${plural(nV, 'venda', 'vendas')}. O sistema fica como novo.</div></div></div></label>
+        <div class="field"><label for="zConf">Para confirmar, digite <b>ZERAR</b></label><input class="input" id="zConf" autocomplete="off"></div>
+      </div>`,
+      foot: `<button class="btn" data-close>Cancelar</button><button class="btn" id="zOk" style="background:var(--bad);color:#fff;border-color:var(--bad)" disabled>${I.trash} Zerar</button>`,
+      onMount: (el, close) => {
+        const ok = el.querySelector('#zOk');
+        el.querySelector('#zConf').addEventListener('input', e => ok.disabled = e.target.value.trim().toUpperCase() !== 'ZERAR');
+        ok.addEventListener('click', () => run(async () => {
+          const tudo = el.querySelector('input[name=zTipo]:checked').value === 'tudo';
+          const cols = tudo ? ['vendas', 'lotes', 'produtos'] : ['vendas'];
+          const ops = [];
+          cols.forEach(c => state[c].forEach(x => ops.push({ type: 'delete', col: c, id: x.id })));
+          if (!tudo) state.lotes.filter(l => l.descartado).forEach(l => ops.push({ type: 'update', col: 'lotes', id: l.id, data: { descartado: 0, descartadoEm: '' } }));
+          ff = novoFiadoForm(); cart = { itens: [], forma: cart.forma, recebido: '' }; ui.expand.clear();
+          await commit(ops); close();
+          toast(tudo ? 'Sistema zerado' : 'Histórico de vendas apagado', 'ok'); render();
+        }));
+      },
+    });
+  },
   sair: () => FB && FB.signOut(FB.auth),
   mais: () => modal({ title: 'Mais opções', body: `<div class="row">
       <div class="sync ${MODE === 'local' ? 'local' : ''}" style="color:var(--ink-2);padding:0 0 6px"><i></i><span>${$('#syncInfo span').textContent}</span></div>
@@ -1317,6 +1346,7 @@ const A = {
       <button class="btn" data-close data-act="exportVendas">${I.download} Exportar vendas (CSV)</button>
       <button class="btn" data-close data-act="backup">${I.download} Baixar backup</button>
       <button class="btn" data-close data-act="importar">${I.upload} Importar backup</button>
+      <button class="btn danger" data-close data-act="zerar">${I.trash} Zerar dados</button>
       ${MODE === 'firebase' ? `<button class="btn danger" data-close data-act="sair">${I.logout} Sair</button>` : ''}</div>` }),
 };
 document.addEventListener('click', e => {
