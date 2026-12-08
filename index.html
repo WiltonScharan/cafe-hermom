@@ -103,7 +103,7 @@ textarea.input{height:auto;min-height:70px;resize:vertical}
 .fs legend{font-weight:700;font-size:13.5px;padding:0 6px;color:var(--ink)}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .toolbar .spacer{flex:1}
-.search{position:relative;flex:1 1 240px;max-width:360px}
+.search{position:relative;flex:1 1 180px;max-width:360px}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
 .search .input{padding-left:38px}
 .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
@@ -258,6 +258,94 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
 @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
 @keyframes fade{from{opacity:0}}
 
+/* ---------- Leitor de código de barras ---------- */
+.scan{background:var(--bg);width:min(560px,100%);max-height:calc(100vh - 32px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(36,25,19,.35);animation:pop .2s ease-out}
+.scan-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;background:var(--espresso);color:#fff;flex:none}
+.scan-h h3{font-family:var(--fd);font-size:20px;font-weight:700;line-height:1.2}
+.scan-h p{color:#CDBBAE;font-size:13px;margin-top:2px}
+.scan-h .icon-btn{color:#fff;background:var(--espresso-2)}
+.scan-cam{position:relative;background:#120C09;min-height:220px;flex:none;overflow:hidden}
+.scan-cam::after{content:'';position:absolute;inset:0;border:4px solid transparent;pointer-events:none}
+.scan-cam.flash::after{animation:flash .5s ease-out}
+@keyframes flash{0%{border-color:#6FCF97;background:rgba(111,207,151,.18)}100%{border-color:transparent;background:transparent}}
+#scanReader{width:100%;border:0!important}
+#scanReader video{display:block;width:100%!important;height:auto;object-fit:cover}
+#scanReader img,#scanReader__dashboard,#scanReader__header_message{display:none!important}
+.scan-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#F3E9E1;padding:24px;font-size:14px;line-height:1.5}
+.scan-msg:empty{display:none}
+.scan-torch{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px}
+.scan-torch svg{width:16px;height:16px}
+.scan-torch.on{background:#F2C94C;color:var(--ink)}
+.scan-nocam{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-weight:600;font-size:14px;flex:none}
+.scan-nocam svg{width:26px;height:26px;color:var(--brand)}
+.scan-nocam span{flex:1;min-width:160px}
+.scan-feed{padding:12px 16px 0;flex:none}
+.feed{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14.5px;min-height:46px}
+.feed svg{width:18px;height:18px;flex:none}
+.feed span{flex:1;min-width:0}
+.feed.ok{background:var(--ok-soft);color:var(--ok)}
+.feed.bad{background:var(--bad-soft);color:var(--bad)}
+.feed.warn{background:var(--warn-soft);color:var(--warn)}
+.feed.idle{background:var(--surface);color:var(--muted);font-weight:600;border:1px dashed var(--line-2);font-size:13.5px}
+.feed:not(.idle){animation:pop .18s ease-out}
+.scan-manual{display:flex;gap:8px;padding:10px 16px;flex:none}
+.scan-manual .input{flex:1;font-size:16px}
+.scan-body{flex:1;overflow:auto;padding:0 16px 8px;min-height:70px}
+.scan-empty{color:var(--muted);font-size:13.5px;padding:14px 0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.srow>b.money,.srow>b:last-child{text-align:right}
+.srow .qty,.cart-item .qty{display:flex;align-items:center;gap:4px}
+.t-warn{color:var(--warn)}
+.scan-f{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none}
+.scan-f:empty{display:none}
+.scan-sum{display:flex;flex-direction:column;line-height:1.15}
+.scan-sum span{font-size:12.5px;color:var(--muted);font-weight:600}
+.scan-sum b{font-family:var(--fd);font-size:24px;letter-spacing:-.02em}
+.pay.pay2{grid-template-columns:1fr 1fr;margin-bottom:0}
+.vc-novo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--line)}
+.re-all{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:10px 12px;background:var(--bg);border-radius:12px}
+.re-all .input{width:auto;flex:0 1 180px}
+.re-list{display:grid;gap:8px}
+.re-row{display:grid;grid-template-columns:minmax(0,1.4fr) 92px 150px 110px 40px;gap:10px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.re-row.pend{border-color:#EBCB8B;background:#FFFCF5}
+.re-row .re-name{align-self:center;min-width:0}
+.mini{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mini span{font-size:12px;color:var(--muted);font-weight:600}
+.re-row .icon-btn{width:40px;height:42px}
+.cod-list{display:grid;gap:8px}
+.cod-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 92px 40px;gap:8px;align-items:center}
+.cod-row .icon-btn{width:40px;height:42px}
+.cod-tag{grid-column:1/-1;margin-top:-4px}
+.cod-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pname .cod{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pname .cod svg{width:14px;height:14px}
+.pname .cod.none{color:#B3A398}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--brand);flex:none}
+.chk>span{display:flex;flex-direction:column;min-width:0}
+.et-list{display:grid;gap:0;margin-top:12px;border-top:1px solid var(--line)}
+.et-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.et-n{width:84px;flex:none}
+.scan-cta{display:flex;align-items:center;gap:14px;width:100%;background:var(--espresso);color:#fff;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;margin-bottom:16px;font:inherit}
+.scan-cta:hover{background:var(--espresso-2)}
+.scan-cta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.scan-cta .ic{width:46px;height:46px;border-radius:12px;background:var(--brand);display:grid;place-items:center;flex:none}
+.scan-cta .ic svg{width:26px;height:26px}
+.scan-cta b{display:block;font-family:var(--fd);font-size:18px;font-weight:700}
+.scan-cta small{color:#CDBBAE;font-size:13px}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  body{background:#fff}
+  #printArea{display:block}
+  @page{size:A4;margin:10mm}
+  .lbl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm}
+  .lbl{border:1px dashed #bbb;border-radius:3mm;padding:3mm 2mm;text-align:center;break-inside:avoid;font-family:var(--fb);color:#000}
+  .lbl b{display:block;font-size:11pt;line-height:1.2}
+  .lbl span{display:block;font-size:12pt;font-weight:700;margin-top:1mm}
+  .lbl svg{display:block;width:100%;max-width:100%;height:auto;max-height:24mm;margin:1mm auto 0}
+}
+
 /* ---------- Login ---------- */
 .login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
 .login-art{background:var(--espresso);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
@@ -306,6 +394,14 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
   .login-form{align-items:start;padding:28px 20px}.pin-pad{grid-template-columns:repeat(3,70px)}.pin-pad button{width:70px;height:70px;font-size:26px}
 }
 @media (max-width:600px){
+  .scan-bg{padding:0!important}
+  .scan{width:100%;height:100%;max-height:none;border-radius:0}
+  .re-row{grid-template-columns:1fr 1fr;position:relative}
+  .re-row .re-name{grid-column:1/-1;padding-right:40px}
+  .re-row label:nth-of-type(2){grid-column:1/-1;order:3}
+  .re-row .icon-btn{position:absolute;top:6px;right:6px}
+  .cod-row{grid-template-columns:1fr 1fr 40px}
+  .cod-row>input:first-child{grid-column:1/-1}
   .cols2,.cols3{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}.kpis .stat:nth-child(4){border-left:1px solid var(--line)}.kpis .stat:nth-child(odd){border-left:0}.kpis .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .fsum{grid-template-columns:1fr 1fr}.fsum .stat:first-child{grid-column:1/-1}.fsum .stat:nth-child(2){border-left:0}.fsum .stat:nth-child(n+2){border-top:1px solid var(--line)}.fsum .stat b{font-size:22px}
@@ -381,6 +477,7 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
 </div>
 
 <div id="modalRoot"></div>
+<div id="printArea" aria-hidden="true"></div>
 <div id="toasts" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" class="hidden">
 
@@ -429,6 +526,10 @@ const I = {
   undo: svg('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
   minus: svg('<path d="M5 12h14"/>'),
   bin: svg('<path d="M5 8h14l-1 12H6zM9 8V5h6v3"/>'),
+  scan: svg('<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M17 8v8"/>'),
+  printer: svg('<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><path d="M7 14h10v6H7z"/>'),
+  tag: svg('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>'),
+  torch: svg('<path d="M8 3h8l-1 6H9zM9 9h6v12H9zM12 13v3"/>'),
 };
 document.querySelectorAll('[data-icon]').forEach(e => e.innerHTML = I[e.dataset.icon] || '');
 
@@ -467,6 +568,7 @@ const fefo = (a, b) => (a.validade || '9999-12-31').localeCompare(b.validade || 
 const dispDe = id => soma(lotesDe(id).filter(l => !vencido(l)), l => l.qtdAtual);
 const vencidoDe = id => soma(lotesDe(id).filter(vencido), l => l.qtdAtual);
 const proxLote = id => lotesDe(id).filter(l => l.qtdAtual > 0 && l.validade).sort(fefo)[0];
+const bateBusca = (p, q, raw) => !q || norm(p.nome).includes(q) || norm(p.categoria).includes(q) || (/^\d{3,}$/.test(String(raw).trim()) && (p.codigos || []).some(c => String(c.codigo).includes(String(raw).trim())));
 const categorias = () => [...new Set(['Bebidas', 'Salgados', 'Doces', 'Lanches', ...state.produtos.map(p => p.categoria).filter(Boolean)])].sort((a, b) => a.localeCompare(b));
 const produtosOrdenados = () => [...state.produtos].sort((a, b) => a.nome.localeCompare(b.nome));
 
@@ -697,6 +799,7 @@ function render() {
   const n = alertasValidade().length + alertasEstoque().length;
   $('#bellBtn').innerHTML = I.bell + (n ? `<span class="dot">${n}</span>` : '');
   RENDER[currentTab]();
+  scanAtual?.refresh();
   if (fid) { const e = document.getElementById(fid); if (e && e !== document.activeElement) { e.focus(); try { if (sel && e.setSelectionRange) e.setSelectionRange(sel[0], sel[1]); } catch (x) { } } }
 }
 
@@ -753,16 +856,18 @@ function renderPainel() {
 /* ---------------- Estoque ---------------- */
 function renderEstoque() {
   const q = norm(ui.estBusca);
-  const list = produtosOrdenados().filter(p => (!q || norm(p.nome).includes(q) || norm(p.categoria).includes(q)) && (!ui.estCat || p.categoria === ui.estCat));
+  const list = produtosOrdenados().filter(p => bateBusca(p, q, ui.estBusca) && (!ui.estCat || p.categoria === ui.estCat));
   const cats = categorias();
   const valorVenda = soma(state.produtos, p => dispDe(p.id) * (+p.precoVenda || 0));
   const valorCusto = soma(state.lotes.filter(l => !vencido(l)), l => l.qtdAtual * (+l.custoUnit || 0));
   $('#tab-estoque').innerHTML = `
     <div class="toolbar">
-      <div class="search">${I.search}<input id="estBusca" class="input" placeholder="Buscar produto ou categoria" value="${esc(ui.estBusca)}" data-bind="estBusca" aria-label="Buscar produto"></div>
+      <div class="search">${I.search}<input id="estBusca" class="input" placeholder="Buscar nome ou código" value="${esc(ui.estBusca)}" data-bind="estBusca" aria-label="Buscar produto"></div>
       <select id="estCat" class="input" style="width:auto" data-bind="estCat" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>${cats.map(c => `<option ${ui.estCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
       <div class="spacer"></div>
-      <button class="btn" data-act="novoLote">${I.plus} Entrada de compra</button>
+      <button class="btn ghost" data-act="etiquetas">${I.printer} Etiquetas</button>
+      <button class="btn" data-act="novoLote">${I.plus} Entrada manual</button>
+      <button class="btn dark" data-act="escanearEntrada">${I.scan} Escanear entrada${entrada?.itens?.length ? ` (${entrada.itens.length})` : ''}</button>
       <button class="btn primary" data-act="novoProduto">${I.plus} Novo produto</button>
     </div>
     <p class="small muted" style="margin:-4px 0 12px">Estoque vale ${brl(valorVenda)} a preço de venda (custo de ${brl(valorCusto)}). Clique em “Lotes” para ver cada compra e sua validade.</p>
@@ -778,7 +883,7 @@ function linhaProduto(p) {
   const d = pl ? diasAte(pl.validade) : null;
   const lots = lotesDe(p.id).sort((a, b) => (b.dataCompra || '').localeCompare(a.dataCompra || ''));
   return `<tr class="${exp ? 'open' : ''}">
-    <td><div class="pname"><b>${esc(p.nome)}</b><span>${esc(p.categoria || 'Sem categoria')}</span></div></td>
+    <td><div class="pname"><b>${esc(p.nome)}</b><span>${esc(p.categoria || 'Sem categoria')}</span>${(p.codigos || []).length ? `<span class="cod">${I.scan}${esc(p.codigos[0].codigo)}${p.codigos.length > 1 ? ` +${p.codigos.length - 1}` : ''}</span>` : `<span class="cod none">Sem código de barras</span>`}</div></td>
     <td class="num">${brl(p.precoVenda)}</td>
     <td class="num"><b>${disp}</b> <span class="tiny muted">mín. ${+p.estoqueMinimo || 0}</span>${venc ? `<div class="tiny" style="color:var(--bad);font-weight:700">+${venc} vencido${venc > 1 ? 's' : ''}</div>` : ''}</td>
     <td>${pl ? `<div class="small">${fmtD(pl.validade)}</div><span class="pill ${pillDe(nivel(d))}">${prazoTexto(d)}</span>` : '<span class="muted">—</span>'}</td>
@@ -821,34 +926,94 @@ function lerLote(el, pre = 'lt') {
   return { dataCompra, validade, qtd, custoUnit: custo, obs: g('Obs').trim() };
 }
 
-function formProduto(p = null) {
+function formProduto(p = null, opts = {}) {
   const novo = !p;
+  const cods = (p?.codigos || []).map(c => ({ ...c }));
+  if (opts.codigo) cods.push({ codigo: opts.codigo, qtd: opts.qtd || 1, tipo: (opts.qtd || 1) > 1 ? 'pacote' : 'unidade', interno: false });
   modal({
     title: novo ? 'Novo produto' : 'Editar produto',
     sub: novo ? 'Cadastre o item e, se já tiver comprado, a primeira compra.' : '',
     body: `<form id="fp" class="row">
-      <div class="field"><label for="fpNome">Nome do produto</label><input class="input" id="fpNome" required value="${esc(p?.nome || '')}" placeholder="Ex.: Coxinha de frango"></div>
+      <div class="field"><label for="fpNome">Nome do produto</label><input class="input" id="fpNome" required value="${esc(p?.nome || opts.nomeInicial || '')}" placeholder="Ex.: Coxinha de frango"><span class="hint hidden" id="fpSug"></span></div>
       <div class="row cols2">
         <div class="field"><label for="fpCat">Categoria</label><input class="input" id="fpCat" list="catList" value="${esc(p?.categoria || '')}" placeholder="Ex.: Salgados"><datalist id="catList">${categorias().map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
         <div class="field"><label for="fpPreco">Preço de venda (R$)</label><input class="input" id="fpPreco" type="number" min="0" step="0.01" required value="${p?.precoVenda ?? ''}" placeholder="0,00"></div>
       </div>
       <div class="field"><label for="fpMin">Avisar que está acabando quando restar</label><input class="input" id="fpMin" type="number" min="0" step="1" value="${p?.estoqueMinimo ?? 5}"><span class="hint">Com essa quantidade ou menos, aparece o aviso de produto acabando.</span></div>
+      <fieldset class="fs"><legend>Códigos de barras</legend>
+        <div class="cod-list" id="fpCods"></div>
+        <div class="cod-acts">
+          <button class="btn sm" type="button" id="fpScan">${I.scan} Escanear código</button>
+          <button class="btn sm" type="button" id="fpAdd">${I.plus} Digitar código</button>
+          <button class="btn sm" type="button" id="fpGerar">${I.tag} Gerar código próprio</button>
+        </div>
+        <span class="hint">Cadastre o código da unidade e, se quiser, o do pacote fechado (ex.: fardo com 12). Para o que não tem código, como café ou bolo, gere um código próprio e imprima a etiqueta em Estoque, Etiquetas.</span>
+      </fieldset>
       ${novo ? `<fieldset class="fs"><legend>Primeira compra (opcional)</legend>${camposLote({}, 'fl')}</fieldset>` : ''}
     </form>`,
     foot: `<button class="btn" data-close>Cancelar</button><button class="btn primary" type="submit" form="fp">${I.check} ${novo ? 'Salvar produto' : 'Salvar alterações'}</button>`,
-    onMount: (el, close) => el.querySelector('#fp').addEventListener('submit', e => { e.preventDefault(); run(async () => {
-      const nome = el.querySelector('#fpNome').value.trim();
-      if (!nome) throw new Error('Informe o nome do produto.');
-      if (state.produtos.some(x => x.id !== p?.id && norm(x.nome) === norm(nome))) throw new Error('Já existe um produto com esse nome.');
-      const data = { nome, categoria: el.querySelector('#fpCat').value.trim() || 'Outros', precoVenda: r2(el.querySelector('#fpPreco').value), estoqueMinimo: Math.max(0, Math.floor(+el.querySelector('#fpMin').value || 0)) };
-      const id = p?.id || uid(); const ops = [];
-      if (novo) {
-        ops.push({ type: 'set', col: 'produtos', id, data: { ...data, criadoEm: agora() } });
-        const l = lerLote(el, 'fl');
-        if (l.qtd > 0) ops.push({ type: 'set', col: 'lotes', id: uid(), data: { produtoId: id, dataCompra: l.dataCompra, validade: l.validade, qtdInicial: l.qtd, qtdAtual: l.qtd, custoUnit: l.custoUnit, obs: l.obs, criadoEm: agora() } });
-      } else ops.push({ type: 'update', col: 'produtos', id, data });
-      await commit(ops); close(); toast(novo ? 'Produto cadastrado' : 'Produto atualizado', 'ok');
-    }); }),
+    onMount: (el, close) => {
+      const box = el.querySelector('#fpCods');
+      const desenhar = () => {
+        box.innerHTML = cods.length ? cods.map((c, i) => `<div class="cod-row">
+          <input class="input" data-ci="${i}" data-cf="codigo" value="${esc(c.codigo)}" inputmode="numeric" placeholder="Número do código" aria-label="Código de barras">
+          <select class="input" data-ci="${i}" data-cf="tipo" aria-label="Tipo do código"><option value="unidade" ${c.tipo !== 'pacote' ? 'selected' : ''}>Unidade</option><option value="pacote" ${c.tipo === 'pacote' ? 'selected' : ''}>Pacote</option></select>
+          ${c.tipo === 'pacote' ? `<input class="input" type="number" min="2" step="1" data-ci="${i}" data-cf="qtd" value="${c.qtd > 1 ? c.qtd : 12}" aria-label="Unidades no pacote" title="Unidades no pacote">` : '<span></span>'}
+          <button class="icon-btn" type="button" data-crem="${i}" aria-label="Remover código">${I.x}</button>
+          ${c.interno || c.tipo === 'pacote' ? `<span class="tiny muted cod-tag">${c.interno ? 'Código próprio do café' : ''}${c.interno && c.tipo === 'pacote' ? ', ' : ''}${c.tipo === 'pacote' ? `cada leitura conta ${c.qtd > 1 ? c.qtd : 12} unidades` : ''}</span>` : ''}
+        </div>`).join('') : '<p class="small muted">Nenhum código cadastrado.</p>';
+      };
+      const sugerirNome = async codigo => {
+        const nomeEl = el.querySelector('#fpNome');
+        if (nomeEl.value.trim()) return;
+        const n = await nomePeloCodigo(codigo);
+        if (n && !nomeEl.value.trim()) { nomeEl.value = n; const h = el.querySelector('#fpSug'); h.textContent = 'Nome sugerido pela base pública Open Food Facts. Confira e ajuste se precisar.'; h.classList.remove('hidden'); }
+      };
+      desenhar();
+      if (novo && opts.codigo && !opts.nomeInicial) sugerirNome(opts.codigo);
+      box.addEventListener('input', e => { const t = e.target; if (t.dataset.ci == null) return; const c = cods[+t.dataset.ci]; c[t.dataset.cf] = t.dataset.cf === 'qtd' ? Math.max(2, Math.floor(+t.value || 2)) : t.value; });
+      box.addEventListener('change', e => { const t = e.target; if (t.dataset.cf === 'tipo') { const c = cods[+t.dataset.ci]; c.tipo = t.value; c.qtd = t.value === 'pacote' ? (c.qtd > 1 ? c.qtd : 12) : 1; desenhar(); } });
+      box.addEventListener('click', e => { const b = e.target.closest('[data-crem]'); if (b) { cods.splice(+b.dataset.crem, 1); desenhar(); } });
+      el.querySelector('#fpAdd').addEventListener('click', () => { cods.push({ codigo: '', tipo: 'unidade', qtd: 1, interno: false }); desenhar(); box.querySelector(`[data-ci="${cods.length - 1}"][data-cf="codigo"]`)?.focus(); });
+      el.querySelector('#fpGerar').addEventListener('click', () => {
+        if (cods.some(c => c.interno)) return toast('Este produto já tem um código próprio.', 'bad');
+        cods.push({ codigo: gerarCodigoInterno(cods.map(c => c.codigo)), tipo: 'unidade', qtd: 1, interno: true }); desenhar();
+      });
+      el.querySelector('#fpScan').addEventListener('click', () => abrirScanner({
+        titulo: 'Ler código do produto', sub: 'Aponte para o código da unidade ou do pacote.', continuo: false,
+        onCode: raw => {
+          const { codigo } = lerCodigo(raw);
+          const dono = acharCodigo(codigo, p?.id);
+          if (dono) return { ok: false, msg: `Esse código já é de ${dono.p.nome}` };
+          if (cods.some(c => chaveCod(c.codigo) === chaveCod(codigo))) return { ok: false, msg: 'Esse código já está na lista' };
+          cods.push({ codigo, tipo: 'unidade', qtd: 1, interno: false }); desenhar(); sugerirNome(codigo);
+          toast(`Código ${codigo} lido`, 'ok');
+          return { ok: true, msg: `Código ${codigo} adicionado` };
+        },
+      }));
+      el.querySelector('#fp').addEventListener('submit', e => { e.preventDefault(); run(async () => {
+        const nome = el.querySelector('#fpNome').value.trim();
+        if (!nome) throw new Error('Informe o nome do produto.');
+        if (state.produtos.some(x => x.id !== p?.id && norm(x.nome) === norm(nome))) throw new Error('Já existe um produto com esse nome.');
+        const codigos = [], vistos = new Set();
+        for (const c of cods) {
+          const codigo = String(c.codigo || '').trim().replace(/\s+/g, ''); if (!codigo) continue;
+          if (vistos.has(chaveCod(codigo))) throw new Error(`O código ${codigo} está repetido.`);
+          const dono = acharCodigo(codigo, p?.id); if (dono) throw new Error(`O código ${codigo} já é de ${dono.p.nome}.`);
+          vistos.add(chaveCod(codigo));
+          codigos.push({ codigo, tipo: c.tipo === 'pacote' ? 'pacote' : 'unidade', qtd: c.tipo === 'pacote' ? Math.max(2, Math.floor(+c.qtd || 2)) : 1, interno: !!c.interno });
+        }
+        const data = { nome, categoria: el.querySelector('#fpCat').value.trim() || 'Outros', precoVenda: r2(el.querySelector('#fpPreco').value), estoqueMinimo: Math.max(0, Math.floor(+el.querySelector('#fpMin').value || 0)), codigos };
+        const id = p?.id || uid(); const ops = [];
+        if (novo) {
+          ops.push({ type: 'set', col: 'produtos', id, data: { ...data, criadoEm: agora() } });
+          const l = lerLote(el, 'fl');
+          if (l.qtd > 0) ops.push({ type: 'set', col: 'lotes', id: uid(), data: { produtoId: id, dataCompra: l.dataCompra, validade: l.validade, qtdInicial: l.qtd, qtdAtual: l.qtd, custoUnit: l.custoUnit, obs: l.obs, criadoEm: agora() } });
+        } else ops.push({ type: 'update', col: 'produtos', id, data });
+        await commit(ops); close(); toast(novo ? 'Produto cadastrado' : 'Produto atualizado', 'ok');
+        opts.onSaved?.({ ...(p || {}), ...data, id });
+      }); });
+    },
   });
 }
 
@@ -888,7 +1053,7 @@ function formLote({ produtoId = '', lote = null } = {}) {
 const noCarrinho = pid => soma(cart.itens.filter(i => i.produtoId === pid), i => i.qtd);
 function renderVender() {
   const q = norm(ui.venBusca);
-  const ps = produtosOrdenados().filter(p => !q || norm(p.nome).includes(q));
+  const ps = produtosOrdenados().filter(p => bateBusca(p, q, ui.venBusca));
   const porCat = {}; ps.forEach(p => (porCat[p.categoria || 'Outros'] ??= []).push(p));
   const itens = cart.itens.map(i => ({ ...i, p: prod(i.produtoId) })).filter(i => i.p);
   const total = r2(soma(itens, i => i.qtd * i.p.precoVenda));
@@ -896,7 +1061,8 @@ function renderVender() {
   const hojeV = state.vendas.filter(v => v.data === hoje() && v.tipo === 'avista').sort((a, b) => (b.criadoEm || '').localeCompare(a.criadoEm || ''));
   $('#tab-vender').innerHTML = `<div class="vgrid">
     <div>
-      <div class="toolbar"><div class="search">${I.search}<input id="venBusca" class="input" placeholder="Buscar produto" value="${esc(ui.venBusca)}" data-bind="venBusca" aria-label="Buscar produto"></div></div>
+      ${state.produtos.length ? `<button class="scan-cta" data-act="escanearVenda"><span class="ic">${I.scan}</span><span><b>Escanear produtos</b><small>Use a câmera do celular. Cada leitura soma no pedido.</small></span></button>` : ''}
+      <div class="toolbar"><div class="search">${I.search}<input id="venBusca" class="input" placeholder="Buscar produto ou código" value="${esc(ui.venBusca)}" data-bind="venBusca" aria-label="Buscar produto"></div></div>
       ${!state.produtos.length ? `<div class="panel empty"><b>Sem produtos para vender</b>Cadastre os produtos no estoque primeiro.<br><button class="btn primary" data-act="tab" data-tab="estoque">Ir para o estoque</button></div>` :
         Object.keys(porCat).sort().map(c => `<div class="cat-title">${esc(c)}</div><div class="tiles">${porCat[c].map(p => {
           const disp = dispDe(p.id) - noCarrinho(p.id), inCart = noCarrinho(p.id), low = disp <= (+p.estoqueMinimo || 0);
@@ -910,7 +1076,7 @@ function renderVender() {
       </div>
     </div>
     <aside class="panel cart" aria-label="Pedido atual">
-      <div class="panel-h"><div><h3>Pedido</h3><p class="sub">Toque nos produtos para adicionar</p></div>${itens.length ? `<button class="btn sm ghost" data-act="limparCart">Limpar</button>` : ''}</div>
+      <div class="panel-h"><div><h3>Pedido</h3><p class="sub">Toque nos produtos ou escaneie o código</p></div>${itens.length ? `<button class="btn sm ghost" data-act="limparCart">Limpar</button>` : ''}</div>
       ${itens.length ? itens.map((i, idx) => `<div class="cart-item"><div><b>${esc(i.p.nome)}</b><div class="tiny muted">${brl(i.p.precoVenda)} cada</div></div><b class="money">${brl(i.qtd * i.p.precoVenda)}</b>
         <div class="qty"><button data-act="cartQtd" data-i="${idx}" data-d="-1" aria-label="Diminuir">${I.minus}</button><span>${i.qtd}</span><button data-act="cartQtd" data-i="${idx}" data-d="1" aria-label="Aumentar">${I.plus}</button></div>
         <button class="btn sm ghost danger" data-act="cartRem" data-i="${idx}" style="justify-self:end">Remover</button></div>`).join('') : '<p class="muted small" style="padding:18px 0;border-bottom:1px dashed var(--line)">O pedido está vazio.</p>'}
@@ -963,7 +1129,7 @@ function renderFiado() {
           <label class="mini"><span>Valor por unidade</span><input class="input money" readonly value="${it.produtoId ? brl(u) : ''}" tabindex="-1"></label>
           <label class="mini"><span>Total do item</span><input class="input money" readonly id="ffT${i}" value="${it.produtoId ? brl(u * (+it.qtd || 0)) : ''}" tabindex="-1"></label>
           <button class="icon-btn" data-act="ffRemItem" data-i="${i}" aria-label="Remover item">${I.x}</button></div>`; }).join('')}
-        <button class="btn sm ghost" data-act="ffAddItem">${I.plus} Adicionar outro item</button>
+        <div class="cod-acts"><button class="btn sm ghost" data-act="ffAddItem">${I.plus} Adicionar outro item</button><button class="btn sm ghost" data-act="escanearFiado">${I.scan} Escanear itens</button></div>
         <div class="field" style="margin-top:12px"><label for="ffObs">Observação</label><input class="input" id="ffObs" value="${esc(ff.obs)}" data-bind="ff" data-field="obs" placeholder="Ex.: paga no domingo"></div>
         <div class="ftotal"><span class="lbl">Total a receber</span><b class="money" id="ffTotal">${brl(soma(ff.itens, it => precoLinha(it) * (+it.qtd || 0) * (it.produtoId ? 1 : 0)))}</b></div>
         <div class="factions">
@@ -1125,6 +1291,460 @@ function desenharGraficos(vs, ini, fim, ranking) {
   grafico('chPag', { type: 'doughnut', data: { labels: pk, datasets: [{ data: pk.map(k => r2(pag[k])), backgroundColor: pk.map((k, i) => k === 'A receber' ? '#BF3326' : PAL[i % PAL.length]), borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { callbacks: { label: c => ` ${c.label}: ${brl(c.parsed)}` } } } } });
 }
 
+/* ---------------- Código de barras ----------------
+   Leitura pela câmera do celular (html5-qrcode), por leitor USB/Bluetooth
+   (que "digita" o código) ou digitando o número. O código comum (EAN) só
+   identifica o produto; a validade vem do código GS1 quando a caixa tiver
+   (AI 17), senão é informada na revisão da entrada. */
+const SCAN_LIB = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
+const BARCODE_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js';
+const libsCarregando = {};
+function carregarScript(url, global) {
+  if (window[global]) return Promise.resolve(window[global]);
+  return libsCarregando[url] ??= new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = url; s.async = true;
+    s.onload = () => res(window[global]);
+    s.onerror = () => { delete libsCarregando[url]; s.remove(); rej(new Error('Sem internet para carregar o leitor.')); };
+    document.head.appendChild(s);
+  });
+}
+const chaveCod = c => { const s = String(c ?? '').trim(); return /^\d+$/.test(s) ? s.replace(/^0+/, '') : s.toUpperCase(); };
+const eanDV = s12 => { let t = 0; for (let i = 0; i < 12; i++) t += +s12[i] * (i % 2 ? 3 : 1); return (10 - t % 10) % 10; };
+const eanValido = s => /^\d{13}$/.test(s) && eanDV(s.slice(0, 12)) === +s[12];
+function acharCodigo(raw, ignorarId = null) {
+  const k = chaveCod(raw); if (!k) return null;
+  for (const p of state.produtos) {
+    if (p.id === ignorarId) continue;
+    for (const c of (p.codigos || [])) if (chaveCod(c.codigo) === k) return { p, c, qtd: Math.max(1, Math.floor(+c.qtd || 1)) };
+  }
+  return null;
+}
+function gs1Data(v) {
+  if (!/^\d{6}$/.test(v)) return '';
+  const y = 2000 + +v.slice(0, 2), m = +v.slice(2, 4); let d = +v.slice(4, 6);
+  if (m < 1 || m > 12) return '';
+  if (!d) d = new Date(y, m, 0).getDate();
+  return `${y}-${pad(m)}-${pad(d)}`;
+}
+function parseGS1(s) {
+  s = s.replace(/[()]/g, '');
+  if (!/^01\d{14}/.test(s)) return null;
+  const out = { codigo: s.slice(2, 16), validade: '', lote: '' }, GS = '\x1d';
+  const fixos = { '02': 14, '11': 6, '12': 6, '13': 6, '15': 6, '16': 6, '17': 6, '20': 2 };
+  let i = 16;
+  while (i < s.length) {
+    if (s[i] === GS) { i++; continue; }
+    const ai = s.slice(i, i + 2);
+    if (fixos[ai]) {
+      const v = s.slice(i + 2, i + 2 + fixos[ai]);
+      if (ai === '17' || (ai === '15' && !out.validade)) out.validade = gs1Data(v) || out.validade;
+      i += 2 + fixos[ai];
+    } else if (['10', '21', '30', '37'].includes(ai)) {
+      let j = s.indexOf(GS, i + 2); if (j < 0) j = s.length;
+      if (ai === '10') out.lote = s.slice(i + 2, j);
+      i = j;
+    } else break;
+  }
+  return out;
+}
+function lerCodigo(raw) {
+  const s = String(raw ?? '').trim().replace(/^\](C1|d2|Q3|e0)/, '');
+  return parseGS1(s) || { codigo: s, validade: '', lote: '' };
+}
+function gerarCodigoInterno(extra = []) {
+  const todos = state.produtos.flatMap(p => (p.codigos || []).map(c => String(c.codigo))).concat(extra.map(String));
+  const usados = new Set(todos.map(chaveCod));
+  let n = 1; todos.forEach(c => { if (/^2900\d{9}$/.test(c)) n = Math.max(n, +c.slice(4, 12) + 1); });
+  let code;
+  do { const b = '2900' + String(n++).padStart(8, '0'); code = b + eanDV(b); } while (usados.has(chaveCod(code)));
+  return code;
+}
+async function nomePeloCodigo(codigo) {
+  if (!/^\d{8,14}$/.test(codigo) || /^2\d{12}$/.test(codigo)) return '';
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${codigo}.json?fields=product_name,product_name_pt,brands,quantity`, { signal: ctl.signal });
+    clearTimeout(t);
+    const j = await r.json(); const p = j?.product;
+    if (j?.status !== 1 || !p) return '';
+    let nome = String(p.product_name_pt || p.product_name || '').trim(); if (!nome) return '';
+    const marca = String(p.brands || '').split(',')[0].trim();
+    if (marca && !norm(nome).includes(norm(marca))) nome += ' ' + marca;
+    if (p.quantity && !norm(nome).includes(norm(p.quantity))) nome += ' ' + String(p.quantity).trim();
+    return nome.slice(0, 80);
+  } catch (e) { return ''; }
+}
+function salvarCodigos(p, codigos) {
+  p.codigos = codigos; // atualiza a tela na hora; o Firebase confirma em seguida
+  return commit([{ type: 'update', col: 'produtos', id: p.id, data: { codigos } }]);
+}
+const textoCodigos = p => (p.codigos || []).map(c => c.codigo + (c.qtd > 1 ? ` (pacote ${c.qtd})` : '')).join(', ');
+
+let actx = null;
+function bip(tipo = 'ok') {
+  try {
+    actx ??= new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    const dur = tipo === 'ok' ? .12 : .28;
+    o.type = tipo === 'bad' ? 'square' : 'sine';
+    o.frequency.setValueAtTime(tipo === 'ok' ? 1175 : tipo === 'warn' ? 660 : 196, t0);
+    g.gain.setValueAtTime(.16, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + dur);
+    o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + dur);
+  } catch (e) { }
+  try { navigator.vibrate?.(tipo === 'ok' ? 45 : [90, 60, 90]); } catch (e) { }
+}
+
+let scanAtual = null;
+function abrirScanner({ titulo, sub = '', continuo = true, camera = true, onCode, painel = () => '', rodape = () => '', onClose } = {}) {
+  scanAtual?.close();
+  try { actx ??= new (window.AudioContext || window.webkitAudioContext)(); actx.resume?.(); } catch (e) { }
+  const el = document.createElement('div'); el.className = 'modal-bg scan-bg';
+  el.innerHTML = `<div class="scan" role="dialog" aria-modal="true" aria-label="${esc(titulo)}">
+    <div class="scan-h"><div><h3>${esc(titulo)}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}</div><button class="icon-btn" type="button" data-scan-close aria-label="Fechar leitor">${I.x}</button></div>
+    ${camera ? `<div class="scan-cam" id="scanCam"><div id="scanReader"></div><div class="scan-msg" id="scanMsg">Abrindo a câmera…</div><button class="scan-torch hidden" id="scanTorch" type="button">${I.torch}<span>Lanterna</span></button></div>`
+    : `<div class="scan-nocam">${I.scan}<span>Passe os produtos no leitor de código de barras.</span><button class="btn sm" type="button" data-scan-cam>Usar a câmera</button></div>`}
+    <div class="scan-feed" id="scanFeed" aria-live="polite"><div class="feed idle">${continuo ? 'Aguardando leitura. Cada código lido entra na lista.' : 'Aponte a câmera para o código de barras.'}</div></div>
+    <form class="scan-manual" id="scanManual"><input class="input" id="scanCode" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Ou digite o número do código" aria-label="Digitar código"><button class="btn" type="submit">Adicionar</button></form>
+    <div class="scan-body" id="scanBody">${painel()}</div>
+    <div class="scan-f" id="scanFoot">${rodape()}</div>
+  </div>`;
+  $('#modalRoot').appendChild(el);
+  const prev = document.activeElement;
+  let leitor = null, torch = null, torchOn = false, fechado = false, ultimo = '', tVisto = 0, tQualquer = 0, acaoFeed = null;
+  const api = {
+    el,
+    refresh() { if (fechado) return; el.querySelector('#scanBody').innerHTML = painel(); el.querySelector('#scanFoot').innerHTML = rodape(); },
+    injetar: txt => tratar(txt, true),
+    async close() {
+      if (fechado) return; fechado = true;
+      if (scanAtual === api) scanAtual = null;
+      try { if (leitor?.isScanning) await leitor.stop(); } catch (e) { }
+      try { leitor?.clear(); } catch (e) { }
+      el.remove(); prev?.focus?.(); onClose?.();
+    },
+  };
+  el._close = api.close;
+  scanAtual = api;
+  function feed(r) {
+    acaoFeed = r.acao || null;
+    el.querySelector('#scanFeed').innerHTML = `<div class="feed ${r.tipo || (r.ok ? 'ok' : 'bad')}">${r.ok ? I.check : I.alert}<span>${esc(r.msg)}</span>${r.acao ? `<button class="btn sm" type="button" data-feed-acao>${esc(r.acao.rotulo)}</button>` : ''}</div>`;
+    const c = el.querySelector('#scanCam');
+    if (c && r.ok) { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
+  }
+  function tratar(txt, manual = false) {
+    txt = String(txt ?? '').trim();
+    if (!txt || fechado || $('#modalRoot').lastElementChild !== el) return; // outra janela aberta por cima
+    const now = Date.now();
+    if (!manual) {
+      // o mesmo código só soma de novo depois de sair da frente da câmera por um instante
+      const mesmo = txt === ultimo && now - tVisto < 1300;
+      tVisto = now;
+      if (mesmo || now - tQualquer < 700) { ultimo = txt; return; }
+    }
+    ultimo = txt; tQualquer = now;
+    let r;
+    try { r = onCode(txt) || { ok: true, msg: txt }; } catch (e) { r = { ok: false, msg: e.message || String(e) }; }
+    bip(r.tipo === 'warn' ? 'warn' : r.ok ? 'ok' : 'bad');
+    feed(r);
+    if (!continuo && r.ok) { api.close(); return; }
+    api.refresh();
+  }
+  async function iniciarCamera() {
+    const msg = el.querySelector('#scanMsg'); if (!msg) return;
+    msg.textContent = 'Abrindo a câmera…';
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { msg.innerHTML = '<div>A câmera só funciona no site publicado (endereço com https).<br>Digite o código abaixo.</div>'; return; }
+    try {
+      await carregarScript(SCAN_LIB, 'Html5Qrcode');
+      if (fechado) return;
+      try { leitor?.clear(); } catch (e) { }
+      const F = window.Html5QrcodeSupportedFormats;
+      leitor = new window.Html5Qrcode('scanReader', {
+        verbose: false,
+        formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF, F.DATA_MATRIX, F.QR_CODE],
+        experimentalFeatures: { useBarCodeDetectorIfSupported: true },
+      });
+      await leitor.start({ facingMode: 'environment' }, {
+        fps: 12, aspectRatio: 4 / 3, disableFlip: true,
+        qrbox: (w, h) => ({ width: Math.max(160, Math.floor(Math.min(w * 0.88, 440))), height: Math.max(90, Math.floor(Math.min(h * 0.46, 180))) }),
+      }, txt => tratar(txt), () => { });
+      if (fechado) { try { await leitor.stop(); } catch (e) { } return; }
+      msg.textContent = '';
+      try { const tf = leitor.getRunningTrackCameraCapabilities().torchFeature(); if (tf.isSupported()) { torch = tf; el.querySelector('#scanTorch').classList.remove('hidden'); } } catch (e) { }
+    } catch (err) {
+      const n = String(err?.name || '') + ' ' + String(err?.message || err || '');
+      const txt = /NotAllowed|Permission|denied/i.test(n) ? 'O navegador bloqueou a câmera. Libere o acesso à câmera para este site nas permissões e tente de novo.'
+        : /NotFound|not found|Overconstrained|no camera/i.test(n) ? 'Nenhuma câmera encontrada neste aparelho. Digite o código abaixo ou use um leitor USB.'
+        : /NotReadable|in use|Could not start/i.test(n) ? 'A câmera está sendo usada por outro app. Feche-o e tente de novo.'
+        : /internet|carregar/i.test(n) ? 'Sem internet para abrir o leitor. Digite o código abaixo.'
+        : 'Não foi possível abrir a câmera.';
+      msg.innerHTML = `<div>${esc(txt)}<br><button class="btn sm" type="button" data-scan-retry style="margin-top:12px">Tentar de novo</button></div>`;
+    }
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-scan-close]')) api.close();
+    else if (e.target.closest('[data-feed-acao]') && acaoFeed) acaoFeed.fn();
+    else if (e.target.closest('[data-scan-retry]')) iniciarCamera();
+    else if (e.target.closest('[data-scan-cam]')) { const o = { titulo, sub, continuo, camera: true, onCode, painel, rodape, onClose }; api.close().then(() => abrirScanner(o)); }
+    else if (e.target.closest('#scanTorch') && torch) torch.apply(!torchOn).then(() => { torchOn = !torchOn; el.querySelector('#scanTorch').classList.toggle('on', torchOn); }).catch(() => { });
+  });
+  el.addEventListener('mousedown', e => { if (e.target === el) api.close(); });
+  el.querySelector('#scanManual').addEventListener('submit', e => { e.preventDefault(); const i = el.querySelector('#scanCode'); tratar(i.value, true); i.value = ''; });
+  if (camera) iniciarCamera(); else setTimeout(() => el.querySelector('#scanCode')?.blur(), 0);
+  return api;
+}
+
+/* --- Leitura em cada tela --- */
+function addAoCarrinho(pid, q) { const it = cart.itens.find(i => i.produtoId === pid); it ? (it.qtd += q) : cart.itens.push({ produtoId: pid, qtd: q }); }
+function processarVenda(raw) {
+  const { codigo } = lerCodigo(raw), f = acharCodigo(codigo);
+  if (!f) return { ok: false, msg: `Código ${codigo} não cadastrado`, acao: { rotulo: 'Cadastrar', fn: () => vincularCodigo(codigo, { onDone: () => setTimeout(() => scanAtual ? scanAtual.injetar(codigo) : processarVendaToast(codigo), 250) }) } };
+  const { p, qtd } = f, livre = dispDe(p.id) - noCarrinho(p.id);
+  if (livre < qtd) return { ok: false, msg: livre <= 0 ? `${p.nome} está sem estoque` : `${p.nome}: só ${livre} em estoque` };
+  addAoCarrinho(p.id, qtd); render();
+  return { ok: true, msg: `${qtd > 1 ? qtd + '× ' : ''}${p.nome}, ${brl(p.precoVenda * qtd)}` };
+}
+function processarVendaToast(raw) { const r = processarVenda(raw); bip(r.ok ? 'ok' : 'bad'); toast(r.msg, r.ok ? 'ok' : 'bad'); }
+function processarFiado(raw) {
+  const { codigo } = lerCodigo(raw), f = acharCodigo(codigo);
+  if (!f) return { ok: false, msg: `Código ${codigo} não cadastrado` };
+  const vazio = ff.itens.find(i => !i.produtoId), ja = ff.itens.find(i => i.produtoId === f.p.id);
+  if (ja) ja.qtd = (+ja.qtd || 0) + f.qtd;
+  else if (vazio) Object.assign(vazio, { produtoId: f.p.id, qtd: f.qtd, precoUnit: null });
+  else ff.itens.push({ produtoId: f.p.id, qtd: f.qtd, precoUnit: null });
+  render();
+  return { ok: true, msg: `${f.qtd > 1 ? f.qtd + '× ' : ''}${f.p.nome}, ${brl(f.p.precoVenda * f.qtd)}` };
+}
+
+const scanTotalCarrinho = () => r2(soma(cart.itens, i => i.qtd * (prod(i.produtoId)?.precoVenda || 0)));
+function escanearVenda(camera = true) {
+  return abrirScanner({
+    titulo: 'Escanear produtos', sub: 'Cada código lido soma no pedido.', camera, onCode: processarVenda,
+    painel: () => {
+      const itens = cart.itens.map((i, idx) => ({ ...i, idx, p: prod(i.produtoId) })).filter(i => i.p);
+      if (!itens.length) return '<p class="scan-empty">O pedido está vazio.</p>';
+      return itens.reverse().map(i => `<div class="srow"><div><b>${esc(i.p.nome)}</b><div class="tiny muted">${brl(i.p.precoVenda)} cada</div></div>
+        <div class="qty"><button data-act="cartQtd" data-i="${i.idx}" data-d="-1" aria-label="Diminuir">${I.minus}</button><span>${i.qtd}</span><button data-act="cartQtd" data-i="${i.idx}" data-d="1" aria-label="Aumentar">${I.plus}</button></div>
+        <b class="money">${brl(i.qtd * i.p.precoVenda)}</b></div>`).join('');
+    },
+    rodape: () => { const n = soma(cart.itens, i => i.qtd); return `<div class="scan-sum"><span>${plural(n, 'item', 'itens')}</span><b class="money">${brl(scanTotalCarrinho())}</b></div><button class="btn primary lg" data-act="scanPagar" ${n ? '' : 'disabled'}>Ir para pagamento</button>`; },
+  });
+}
+function escanearFiado() {
+  return abrirScanner({
+    titulo: 'Escanear itens', sub: `Cada código lido soma no lançamento${ff.cliente ? ' de ' + ff.cliente : ''}.`, onCode: processarFiado,
+    painel: () => {
+      const its = ff.itens.filter(i => i.produtoId && prod(i.produtoId));
+      return its.length ? its.map(i => { const p = prod(i.produtoId); return `<div class="srow"><div><b>${esc(p.nome)}</b><div class="tiny muted">${brl(precoLinha(i))} cada</div></div><span class="qty"><span>${i.qtd}×</span></span><b class="money">${brl(precoLinha(i) * (+i.qtd || 0))}</b></div>`; }).join('') : '<p class="scan-empty">Nenhum item ainda.</p>';
+    },
+    rodape: () => `<div class="scan-sum"><span>Total</span><b class="money">${brl(soma(ff.itens, i => i.produtoId ? precoLinha(i) * (+i.qtd || 0) : 0))}</b></div><button class="btn primary lg" type="button" data-scan-close>Concluir</button>`,
+  });
+}
+
+/* Entrada por leitura: lê tudo que chegou e depois informa as validades */
+let entrada = null;
+try { entrada = JSON.parse(localStorage.getItem('cafe-hermom-entrada') || 'null'); } catch (e) { }
+function salvarEntradaLocal() { try { entrada?.itens?.length ? localStorage.setItem('cafe-hermom-entrada', JSON.stringify(entrada)) : localStorage.removeItem('cafe-hermom-entrada'); } catch (e) { } }
+const multDe = it => Math.max(1, +(it.mult ?? acharCodigo(it.codigo)?.qtd ?? 1));
+function processarEntrada(raw) {
+  entrada ??= { itens: [], dataCompra: hoje(), obs: '' };
+  const { codigo, validade, lote } = lerCodigo(raw), f = acharCodigo(codigo);
+  const k = chaveCod(codigo) + '|' + validade + '|' + lote;
+  let it = entrada.itens.find(x => x.k === k);
+  if (!it) {
+    it = { k, codigo, produtoId: f?.p.id || null, mult: f ? f.qtd : null, leituras: 0, validade, lote, custo: '', sugestao: '' };
+    entrada.itens.unshift(it);
+    if (!f) nomePeloCodigo(codigo).then(n => { if (n) { it.sugestao = n; salvarEntradaLocal(); scanAtual?.refresh(); } });
+  }
+  it.leituras++; it.unidades = null; salvarEntradaLocal();
+  if (!f) return { ok: true, tipo: 'warn', msg: `Código novo: ${codigo}`, acao: { rotulo: 'Cadastrar', fn: () => vincularEntrada(it) } };
+  return { ok: true, msg: `${f.p.nome}${f.qtd > 1 ? `, pacote com ${f.qtd}` : ''}${validade ? `, validade ${fmtD(validade)}` : ''}` };
+}
+function vincularEntrada(it) {
+  vincularCodigo(it.codigo, { sugestao: it.sugestao, onDone: (p, qtd) => { entrada.itens.filter(x => chaveCod(x.codigo) === chaveCod(it.codigo)).forEach(x => { x.produtoId = p.id; x.mult = qtd; x.unidades = null; }); salvarEntradaLocal(); scanAtual?.refresh(); revisaoAtual?.refresh(); } });
+}
+function escanearEntrada(camera = true) {
+  entrada ??= { itens: [], dataCompra: hoje(), obs: '' };
+  return abrirScanner({
+    titulo: 'Entrada por leitura', sub: 'Passe cada unidade ou pacote que chegou. Depois você informa as validades.', camera, onCode: processarEntrada,
+    painel: () => {
+      if (!entrada?.itens.length) return '<p class="scan-empty">Nada lido ainda.</p>';
+      return entrada.itens.map((it, i) => { const p = prod(it.produtoId), m = multDe(it); return `<div class="srow"><div>
+          ${p ? `<b>${esc(p.nome)}</b>` : `<b class="t-warn">Código não cadastrado</b>${it.sugestao ? `<div class="tiny">Parece ser: ${esc(it.sugestao)}</div>` : ''}`}
+          <div class="tiny muted">${esc(it.codigo)}${m > 1 ? `, pacote com ${m}` : ''}${it.validade ? `, validade ${fmtD(it.validade)}` : ''}</div>
+          ${p ? '' : `<button class="btn sm" data-act="entVinc" data-i="${i}" style="margin-top:6px">Cadastrar</button>`}</div>
+        <div class="qty"><button data-act="entQtd" data-i="${i}" data-d="-1" aria-label="Diminuir">${I.minus}</button><span>${it.leituras}</span><button data-act="entQtd" data-i="${i}" data-d="1" aria-label="Aumentar">${I.plus}</button></div>
+        <b class="money">${it.leituras * m} un.</b></div>`; }).join('');
+    },
+    rodape: () => { const n = soma(entrada?.itens || [], it => it.leituras * multDe(it)); return `<div class="scan-sum"><span>Total lido</span><b>${plural(n, 'unidade', 'unidades')}</b></div><button class="btn primary lg" data-act="entRevisar" ${n ? '' : 'disabled'}>Informar validades</button>`; },
+  });
+}
+let revisaoAtual = null;
+function revisarEntrada() {
+  if (!entrada?.itens.length) return toast('Nenhum item lido.', 'bad');
+  entrada.dataCompra ||= hoje();
+  const corpo = () => {
+    entrada.itens.forEach(it => { if (it.unidades == null) it.unidades = it.leituras * multDe(it); });
+    const pend = entrada.itens.filter(it => !prod(it.produtoId)).length;
+    return `<div class="row cols2">
+        <div class="field"><label for="reData">Data da compra</label><input class="input" type="date" id="reData" data-re="dataCompra" value="${entrada.dataCompra}"></div>
+        <div class="field"><label for="reObs">Onde comprou / observação</label><input class="input" id="reObs" data-re="obs" value="${esc(entrada.obs || '')}" placeholder="Ex.: Atacadão"></div>
+      </div>
+      <div class="re-all"><span class="lbl">Mesma validade para os itens sem data</span><input class="input" type="date" id="reTodos" aria-label="Validade para todos"><button class="btn sm" type="button" id="reAplicar">Aplicar</button></div>
+      ${pend ? `<div class="callout" style="margin:0 0 12px">${I.alert}<div>${plural(pend, 'código ainda não está cadastrado', 'códigos ainda não estão cadastrados')}. Cadastre ou remova antes de registrar.</div></div>` : ''}
+      <div class="re-list">${entrada.itens.map((it, i) => { const p = prod(it.produtoId); return `<div class="re-row ${p ? '' : 'pend'}">
+        <div class="re-name">${p ? `<b>${esc(p.nome)}</b>` : `<b class="t-warn">Código não cadastrado</b>`}<div class="tiny muted">${esc(it.codigo)}${it.lote ? `, lote ${esc(it.lote)}` : ''}</div>${p ? '' : `<button class="btn sm" type="button" data-re-vinc="${i}" style="margin-top:6px">Cadastrar</button>`}</div>
+        <label class="mini"><span>Unidades</span><input class="input" type="number" min="0" step="1" data-ri="${i}" data-rf="unidades" value="${it.unidades}"></label>
+        <label class="mini"><span>Validade</span><input class="input" type="date" data-ri="${i}" data-rf="validade" value="${it.validade || ''}"></label>
+        <label class="mini"><span>Custo un. (R$)</span><input class="input" type="number" min="0" step="0.01" data-ri="${i}" data-rf="custo" value="${esc(it.custo ?? '')}" placeholder="0,00"></label>
+        <button class="icon-btn" type="button" data-re-rem="${i}" aria-label="Remover">${I.x}</button></div>`; }).join('')}</div>
+      <p class="hint" style="margin-top:8px">Deixe a validade vazia para itens que não vencem.</p>`;
+  };
+  const { el, close } = modal({
+    title: 'Revisar entrada', sub: 'Confira as quantidades e informe a validade de cada produto.', size: 'wide', body: corpo(),
+    foot: `<button class="btn" type="button" id="reMais">${I.scan} Escanear mais</button><button class="btn danger" type="button" id="reDescartar">Descartar leitura</button><button class="btn primary" type="button" id="reOk">${I.check} Registrar entrada</button>`,
+  });
+  const desenhar = () => { el.querySelector('.modal-b').innerHTML = corpo(); };
+  revisaoAtual = { refresh: desenhar };
+  new MutationObserver((_, o) => { if (!el.isConnected) { o.disconnect(); if (revisaoAtual?.refresh === desenhar) revisaoAtual = null; } }).observe($('#modalRoot'), { childList: true });
+  el.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.re) entrada[t.dataset.re] = t.value;
+    if (t.dataset.ri != null) entrada.itens[+t.dataset.ri][t.dataset.rf] = t.value;
+    salvarEntradaLocal();
+  });
+  el.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.id === 'reAplicar') { const v = el.querySelector('#reTodos').value; if (!v) return toast('Escolha a data de validade.', 'bad'); let n = 0; entrada.itens.forEach(it => { if (!it.validade) { it.validade = v; n++; } }); salvarEntradaLocal(); desenhar(); toast(n ? `Validade aplicada em ${plural(n, 'item', 'itens')}` : 'Todos os itens já têm validade'); }
+    else if (t.dataset.reRem != null) { entrada.itens.splice(+t.dataset.reRem, 1); salvarEntradaLocal(); if (!entrada.itens.length) { entrada = null; salvarEntradaLocal(); close(); } else desenhar(); }
+    else if (t.dataset.reVinc != null) vincularEntrada(entrada.itens[+t.dataset.reVinc]);
+    else if (t.id === 'reMais') { close(); escanearEntrada(); }
+    else if (t.id === 'reDescartar') confirmar('Descartar tudo o que foi lido? Nada entra no estoque.', { titulo: 'Descartar leitura', ok: 'Descartar' }).then(ok => { if (ok) { entrada = null; salvarEntradaLocal(); close(); } });
+    else if (t.id === 'reOk') run(async () => {
+      const dc = entrada.dataCompra || hoje();
+      if (entrada.itens.some(it => !prod(it.produtoId))) throw new Error('Cadastre ou remova os códigos não cadastrados.');
+      const grupos = {};
+      for (const it of entrada.itens) {
+        const q = Math.floor(+it.unidades || 0); if (q <= 0) continue;
+        if (it.validade && it.validade < dc) throw new Error(`A validade de ${prod(it.produtoId).nome} é antes da data da compra.`);
+        const custo = r2(it.custo), k = [it.produtoId, it.validade || '', custo, it.lote || ''].join('|');
+        (grupos[k] ??= { produtoId: it.produtoId, validade: it.validade || '', custoUnit: custo, lote: it.lote || '', qtd: 0 }).qtd += q;
+      }
+      const gs = Object.values(grupos);
+      if (!gs.length) throw new Error('Informe pelo menos uma quantidade.');
+      const obs = (entrada.obs || '').trim();
+      await commit(gs.map(g => ({ type: 'set', col: 'lotes', id: uid(), data: { produtoId: g.produtoId, dataCompra: dc, validade: g.validade, qtdInicial: g.qtd, qtdAtual: g.qtd, custoUnit: g.custoUnit, obs: [obs, g.lote ? 'lote ' + g.lote : '', 'entrada por leitura'].filter(Boolean).join(', '), criadoEm: agora() } })));
+      const total = soma(gs, g => g.qtd);
+      gs.forEach(g => ui.expand.add(g.produtoId));
+      entrada = null; salvarEntradaLocal(); close();
+      toast(`Entrada registrada: ${plural(total, 'unidade', 'unidades')} de ${plural(new Set(gs.map(g => g.produtoId)).size, 'produto', 'produtos')}`, 'ok');
+      render();
+    });
+  });
+}
+
+/* Liga um código novo a um produto (existente ou novo) */
+function vincularCodigo(codigo, { sugestao = '', onDone } = {}) {
+  const porCat = {}; produtosOrdenados().forEach(p => (porCat[p.categoria || 'Outros'] ??= []).push(p));
+  modal({
+    title: 'Código novo', sub: `O código ${esc(codigo)} ainda não está cadastrado.${sugestao ? ` Parece ser: ${esc(sugestao)}.` : ''}`,
+    body: `<div class="row">
+      ${state.produtos.length ? `<div class="field"><label for="vcProd">É de qual produto?</label><select class="input" id="vcProd"><option value="">Selecione o produto</option>${Object.keys(porCat).sort().map(c => `<optgroup label="${esc(c)}">${porCat[c].map(p => `<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</optgroup>`).join('')}</select></div>` : ''}
+      <div class="field"><span class="lbl">Esse código é da</span><div class="pay pay2"><label><input type="radio" name="vcTipo" value="unidade" checked>Unidade</label><label><input type="radio" name="vcTipo" value="pacote">Pacote fechado</label></div></div>
+      <div class="field hidden" id="vcQtdBox"><label for="vcQtd">Quantas unidades vêm no pacote?</label><input class="input" id="vcQtd" type="number" min="2" step="1" value="12"></div>
+      <div class="vc-novo"><span class="small muted">${state.produtos.length ? 'Não está na lista?' : 'Nenhum produto cadastrado ainda.'}</span><button class="btn sm" type="button" id="vcNovo">${I.plus} Cadastrar produto novo</button></div>
+    </div>`,
+    foot: `<button class="btn" data-close>Cancelar</button>${state.produtos.length ? `<button class="btn primary" type="button" id="vcOk">${I.check} Vincular código</button>` : ''}`,
+    onMount: (el, close) => {
+      const qtdSel = () => el.querySelector('input[name=vcTipo]:checked').value === 'pacote' ? Math.max(2, Math.floor(+el.querySelector('#vcQtd').value || 2)) : 1;
+      el.addEventListener('change', e => { if (e.target.name === 'vcTipo') el.querySelector('#vcQtdBox').classList.toggle('hidden', e.target.value !== 'pacote'); });
+      el.querySelector('#vcNovo').addEventListener('click', () => { const qtd = qtdSel(); close(); formProduto(null, { codigo, qtd, nomeInicial: sugestao, onSaved: p => onDone?.(p, qtd) }); });
+      el.querySelector('#vcOk')?.addEventListener('click', () => run(async () => {
+        const p = prod(el.querySelector('#vcProd').value); if (!p) throw new Error('Selecione o produto.');
+        const dono = acharCodigo(codigo); if (dono) throw new Error(`Esse código já é de ${dono.p.nome}.`);
+        const qtd = qtdSel();
+        await salvarCodigos(p, [...(p.codigos || []), { codigo, tipo: qtd > 1 ? 'pacote' : 'unidade', qtd, interno: false }]);
+        close(); toast(`Código vinculado a ${p.nome}`, 'ok'); onDone?.(p, qtd);
+      }));
+    },
+  });
+}
+
+/* Etiquetas com código próprio para imprimir */
+function modalEtiquetas() {
+  if (!state.produtos.length) return toast('Cadastre produtos antes de imprimir etiquetas.', 'bad');
+  const sel = {};
+  produtosOrdenados().forEach(p => { if ((p.codigos || []).some(c => c.interno)) sel[p.id] = 1; });
+  let comPreco = true;
+  const corpo = () => `<label class="chk"><input type="checkbox" id="etPreco" ${comPreco ? 'checked' : ''}> Mostrar o preço na etiqueta</label>
+    <div class="et-list">${produtosOrdenados().map(p => { const c = (p.codigos || []).find(x => (+x.qtd || 1) === 1) || (p.codigos || [])[0]; return `<div class="et-row">
+      <label class="chk"><input type="checkbox" data-et="${p.id}" ${sel[p.id] ? 'checked' : ''} ${c ? '' : 'disabled'}><span><b>${esc(p.nome)}</b><span class="tiny muted">${c ? esc(c.codigo) + (c.interno ? ', código próprio' : '') : 'Sem código de barras'}</span></span></label>
+      ${c ? `<label class="mini et-n"><span>Cópias</span><input class="input" type="number" min="1" max="99" data-etn="${p.id}" value="${sel[p.id] || 1}"></label>` : `<button class="btn sm" type="button" data-etgerar="${p.id}">${I.tag} Gerar código</button>`}
+    </div>`; }).join('')}</div>`;
+  const { el, close } = modal({
+    title: 'Imprimir etiquetas', size: 'wide',
+    sub: 'Cole no produto, ou imprima uma folha e deixe no balcão para escanear o que não tem embalagem (café, bolo, salgados).',
+    body: corpo(),
+    foot: `<button class="btn" data-close>Cancelar</button><button class="btn primary" type="button" id="etOk">${I.printer} Imprimir</button>`,
+  });
+  const desenhar = () => { el.querySelector('.modal-b').innerHTML = corpo(); };
+  el.addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'etPreco') comPreco = t.checked;
+    if (t.dataset.et) { if (t.checked) sel[t.dataset.et] = +(el.querySelector(`[data-etn="${t.dataset.et}"]`)?.value) || 1; else delete sel[t.dataset.et]; }
+  });
+  el.addEventListener('input', e => { const t = e.target; if (t.dataset.etn) { const n = Math.max(1, Math.min(99, Math.floor(+t.value || 1))); sel[t.dataset.etn] = n; el.querySelector(`[data-et="${t.dataset.etn}"]`).checked = true; } });
+  el.addEventListener('click', e => {
+    const g = e.target.closest('[data-etgerar]');
+    if (g) run(async () => { const p = prod(g.dataset.etgerar); const codigo = gerarCodigoInterno(); await salvarCodigos(p, [...(p.codigos || []), { codigo, tipo: 'unidade', qtd: 1, interno: true }]); sel[p.id] = 1; desenhar(); toast(`Código criado para ${p.nome}`, 'ok'); });
+    if (e.target.closest('#etOk')) run(async () => {
+      const lista = Object.entries(sel).map(([id, n]) => { const p = prod(id); const c = p && ((p.codigos || []).find(x => (+x.qtd || 1) === 1) || (p.codigos || [])[0]); return p && c ? { p, c, n } : null; }).filter(Boolean);
+      if (!lista.length) throw new Error('Marque pelo menos um produto com código.');
+      await imprimirEtiquetas(lista, comPreco); close();
+    });
+  });
+}
+async function imprimirEtiquetas(lista, comPreco) {
+  const JB = await carregarScript(BARCODE_LIB, 'JsBarcode');
+  const area = $('#printArea');
+  area.innerHTML = `<div class="lbl-grid">${lista.flatMap(({ p, c, n }) => Array.from({ length: n }, () => `<div class="lbl"><b>${esc(p.nome)}</b>${comPreco ? `<span>${brl(p.precoVenda)}</span>` : ''}<svg data-code="${esc(c.codigo)}"></svg></div>`)).join('')}</div>`;
+  area.querySelectorAll('svg[data-code]').forEach(s => {
+    const code = s.dataset.code, fmt = eanValido(code) ? 'EAN13' : 'CODE128';
+    try { JB(s, code, { format: fmt, height: 46, width: 1.8, fontSize: 13, margin: 4, background: '#ffffff' }); }
+    catch (e) { JB(s, code, { format: 'CODE128', height: 46, width: 1.5, fontSize: 13, margin: 4 }); }
+  });
+  await new Promise(r => setTimeout(r, 120));
+  window.print();
+}
+window.addEventListener('afterprint', () => { const a = $('#printArea'); if (a) a.innerHTML = ''; });
+
+/* Leitor USB/Bluetooth: ele "digita" o código bem rápido e aperta Enter */
+const kbScan = { buf: '', ini: 0, ult: 0 };
+document.addEventListener('keydown', e => {
+  if ($('#app').classList.contains('hidden') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target, campo = t.matches?.('input,textarea,select');
+  const busca = campo && /Busca$/.test(t.dataset?.bind || '');
+  if (campo && !busca) { kbScan.buf = ''; return; } // digitação normal em formulários (o campo do leitor já trata o Enter)
+  const now = performance.now();
+  if (e.key === 'Enter') {
+    const code = kbScan.buf, rapido = code.length >= 6 && (now - kbScan.ini) / code.length < 45;
+    kbScan.buf = '';
+    if (!rapido) return;
+    e.preventDefault(); e.stopPropagation();
+    if (busca) { t.value = ''; t.dispatchEvent(new Event('input', { bubbles: true })); }
+    leituraTeclado(code);
+    return;
+  }
+  if (e.key.length === 1) { if (now - kbScan.ult > 90) { kbScan.buf = ''; kbScan.ini = now; } kbScan.buf += e.key; kbScan.ult = now; }
+}, true);
+function leituraTeclado(code) {
+  if (scanAtual) return scanAtual.injetar(code);
+  if ($('#modalRoot').lastElementChild) return;
+  if (currentTab === 'estoque') return escanearEntrada(false).injetar(code);
+  if (currentTab === 'fiado') { const r = processarFiado(code); bip(r.ok ? 'ok' : 'bad'); return toast(r.msg, r.ok ? 'ok' : 'bad'); }
+  if (currentTab !== 'vender') setTab('vender');
+  processarVendaToast(code);
+}
+
 /* ---------------- Pop-ups ---------------- */
 function modal({ title, sub = '', body, foot = '', size = '', onMount, raw = false }) {
   const el = document.createElement('div'); el.className = 'modal-bg';
@@ -1132,13 +1752,14 @@ function modal({ title, sub = '', body, foot = '', size = '', onMount, raw = fal
   $('#modalRoot').appendChild(el);
   const prev = document.activeElement;
   const close = () => { el.remove(); prev?.focus?.(); };
+  el._close = close;
   el.addEventListener('mousedown', e => { if (e.target === el) close(); });
   el.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
   onMount?.(el, close);
   setTimeout(() => (el.querySelector('.modal-b input:not([type=radio]),.modal-b select') || el.querySelector('.modal-f .btn:last-child'))?.focus(), 40);
   return { el, close };
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = $('#modalRoot').lastElementChild; if (m) m.remove(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = $('#modalRoot').lastElementChild; if (m) (m._close ? m._close() : m.remove()); } });
 function confirmar(msg, { titulo = 'Tem certeza?', ok = 'Excluir', tipo = 'danger' } = {}) {
   return new Promise(res => {
     let done = false;
@@ -1195,10 +1816,20 @@ async function carregarExemplo() {
     ['Refrigerante lata', 'Bebidas', 6, 12, 3.4, 170], ['Água mineral 500ml', 'Bebidas', 3, 12, 1.1, 58], ['Suco de caixinha', 'Bebidas', 4, 6, 1.8, 0],
     ['Café coado', 'Bebidas', 3, 0, 0.6, null], ['Bolo de pote', 'Doces', 10, 5, 4.5, -2], ['Chocolate barra', 'Doces', 6, 8, 3.1, 21], ['Brigadeiro', 'Doces', 3, 10, 1.1, 9],
   ];
-  const ops = [], lotes = [];
+  const ops = [], lotes = [], usados = state.produtos.flatMap(p => (p.codigos || []).map(c => c.codigo));
+  const ean = b => b + eanDV(b);
+  const CODS = {
+    'Refrigerante lata': [{ codigo: ean('789100000001'), tipo: 'unidade', qtd: 1 }, { codigo: '1' + ean('789100000001'), tipo: 'pacote', qtd: 12 }],
+    'Água mineral 500ml': [{ codigo: ean('789100000002'), tipo: 'unidade', qtd: 1 }],
+    'Suco de caixinha': [{ codigo: ean('789100000003'), tipo: 'unidade', qtd: 1 }, { codigo: '1' + ean('789100000003'), tipo: 'pacote', qtd: 27 }],
+    'Chocolate barra': [{ codigo: ean('789100000004'), tipo: 'unidade', qtd: 1 }],
+  };
   P.forEach(([nome, categoria, preco, min, custo, val]) => {
     const id = uid(), lid = uid();
-    ops.push({ type: 'set', col: 'produtos', id, data: { nome, categoria, precoVenda: preco, estoqueMinimo: min, criadoEm: agora() } });
+    let codigos = (CODS[nome] || []).map(c => ({ ...c, interno: false })).filter(c => !usados.some(u => chaveCod(u) === chaveCod(c.codigo)));
+    if (!CODS[nome]) { const c = gerarCodigoInterno(usados); usados.push(c); codigos = [{ codigo: c, tipo: 'unidade', qtd: 1, interno: true }]; }
+    else usados.push(...codigos.map(c => c.codigo));
+    ops.push({ type: 'set', col: 'produtos', id, data: { nome, categoria, precoVenda: preco, estoqueMinimo: min, codigos, criadoEm: agora() } });
     lotes.push({ id: lid, produtoId: id, nome, categoria, preco, custo, dataCompra: addDias(h, -24), validade: val == null ? '' : addDias(h, val), vendido: 0, estoque: nome === 'Suco de caixinha' ? 14 : nome === 'Bolo de pote' ? 3 : nome === 'Chocolate barra' ? 6 : Math.round(12 + rnd() * 40) });
   });
   const clientes = ['Maria Souza', 'João Pedro', 'Pr. Carlos', 'Ana Beatriz', 'Lucas Lima'];
@@ -1254,9 +1885,16 @@ const A = {
   addCart: d => {
     const p = prod(d.id); if (!p) return;
     if (dispDe(p.id) - noCarrinho(p.id) <= 0) return toast(`${p.nome} sem estoque disponível`, 'bad');
-    const it = cart.itens.find(i => i.produtoId === p.id); it ? it.qtd++ : cart.itens.push({ produtoId: p.id, qtd: 1 });
-    render();
+    addAoCarrinho(p.id, 1); render();
   },
+  escanearVenda: () => escanearVenda(),
+  escanearFiado: () => escanearFiado(),
+  escanearEntrada: () => escanearEntrada(),
+  etiquetas: () => modalEtiquetas(),
+  scanPagar: () => { scanAtual?.close(); if (currentTab !== 'vender') setTab('vender'); setTimeout(() => $('.cart')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); },
+  entQtd: d => { const it = entrada?.itens[+d.i]; if (!it) return; it.leituras += +d.d; it.unidades = null; if (it.leituras <= 0) entrada.itens.splice(+d.i, 1); salvarEntradaLocal(); scanAtual?.refresh(); },
+  entVinc: d => { const it = entrada?.itens[+d.i]; if (it) vincularEntrada(it); },
+  entRevisar: () => { scanAtual?.close(); revisarEntrada(); },
   cartQtd: d => {
     const it = cart.itens[+d.i]; if (!it) return;
     if (+d.d > 0 && dispDe(it.produtoId) - noCarrinho(it.produtoId) <= 0) return toast('Não há mais unidades em estoque', 'bad');
@@ -1305,8 +1943,8 @@ const A = {
   }),
   fFiltro: d => { ui.fFiltro = d.v; render(); },
   periodo: d => { ui.periodo = d.v; render(); },
-  exportEstoque: () => baixar(`estoque-cafe-${hoje()}.csv`, csv([['Produto', 'Categoria', 'Preço venda', 'Estoque mínimo', 'Comprado em', 'Validade', 'Qtd comprada', 'Qtd restante', 'Custo un.', 'Observação'],
-    ...produtosOrdenados().flatMap(p => { const ls = lotesDe(p.id); return ls.length ? ls.map(l => [p.nome, p.categoria, numBR(p.precoVenda), p.estoqueMinimo, fmtD(l.dataCompra), fmtD(l.validade), l.qtdInicial, l.qtdAtual, numBR(l.custoUnit), l.obs]) : [[p.nome, p.categoria, numBR(p.precoVenda), p.estoqueMinimo, '', '', 0, 0, '', '']]; })]), 'text/csv'),
+  exportEstoque: () => baixar(`estoque-cafe-${hoje()}.csv`, csv([['Produto', 'Categoria', 'Códigos de barras', 'Preço venda', 'Estoque mínimo', 'Comprado em', 'Validade', 'Qtd comprada', 'Qtd restante', 'Custo un.', 'Observação'],
+    ...produtosOrdenados().flatMap(p => { const ls = lotesDe(p.id), cd = textoCodigos(p); return ls.length ? ls.map(l => [p.nome, p.categoria, cd, numBR(p.precoVenda), p.estoqueMinimo, fmtD(l.dataCompra), fmtD(l.validade), l.qtdInicial, l.qtdAtual, numBR(l.custoUnit), l.obs]) : [[p.nome, p.categoria, cd, numBR(p.precoVenda), p.estoqueMinimo, '', '', 0, 0, '', '']]; })]), 'text/csv'),
   exportVendas: () => baixar(`vendas-cafe-${hoje()}.csv`, csv([['Data', 'Tipo', 'Cliente', 'Produto', 'Qtd', 'Valor un.', 'Total item', 'Situação', 'Forma', 'Pago em'],
     ...[...state.vendas].sort((a, b) => a.data.localeCompare(b.data)).flatMap(v => (v.itens || []).map(i => [fmtD(v.data), v.tipo === 'fiado' ? 'A receber' : 'À vista', v.cliente, i.nome, i.qtd, numBR(i.precoUnit), numBR(i.total), v.status === 'pago' ? 'Pago' : 'Em aberto', v.formaPagamento, fmtD(v.pagoEm)]))]), 'text/csv'),
   backup: () => baixar(`backup-cafe-hermom-${hoje()}.json`, JSON.stringify({ app: 'cafe-hermom', versao: 1, exportadoEm: agora(), ...state }, null, 1), 'application/json'),
