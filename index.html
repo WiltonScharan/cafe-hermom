@@ -20,6 +20,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--fb);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none!important}
@@ -259,27 +260,32 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
 @keyframes fade{from{opacity:0}}
 
 /* ---------- Leitor de código de barras ---------- */
-.scan{background:var(--bg);width:min(560px,100%);max-height:calc(100vh - 32px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(36,25,19,.35);animation:pop .2s ease-out}
-.scan-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;background:var(--espresso);color:#fff;flex:none}
+.scan{background:var(--bg);width:min(560px,100%);height:min(860px,calc(100vh - 32px));height:min(860px,calc(100dvh - 32px));border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "cam" "feed" "manual" "body" "foot";overflow:hidden;box-shadow:0 30px 80px rgba(36,25,19,.35);animation:pop .2s ease-out}
+.scan.sem-cam{height:auto;max-height:calc(100vh - 32px)}
+.scan-h{grid-area:head;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px 14px 18px;background:var(--espresso);color:#fff}
 .scan-h h3{font-family:var(--fd);font-size:20px;font-weight:700;line-height:1.2}
-.scan-h p{color:#CDBBAE;font-size:13px;margin-top:2px}
+.scan-h p{color:#CDBBAE;font-size:13px;margin-top:3px;line-height:1.4}
 .scan-h .icon-btn{color:#fff;background:var(--espresso-2)}
-.scan-cam{position:relative;background:#120C09;min-height:220px;flex:none;overflow:hidden}
+.scan-cam{grid-area:cam;position:relative;background:#120C09;height:clamp(190px,36vh,340px);overflow:hidden}
+.scan-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-cam video.espelho{transform:scaleX(-1)}
 .scan-cam::after{content:'';position:absolute;inset:0;border:4px solid transparent;pointer-events:none}
 .scan-cam.flash::after{animation:flash .5s ease-out}
-@keyframes flash{0%{border-color:#6FCF97;background:rgba(111,207,151,.18)}100%{border-color:transparent;background:transparent}}
-#scanReader{width:100%;border:0!important}
-#scanReader video{display:block;width:100%!important;height:auto;object-fit:cover}
-#scanReader img,#scanReader__dashboard,#scanReader__header_message{display:none!important}
-.scan-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#F3E9E1;padding:24px;font-size:14px;line-height:1.5}
+@keyframes flash{0%{border-color:#6FCF97;background:rgba(111,207,151,.2)}100%{border-color:transparent;background:transparent}}
+.scan-guia{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.scan-guia i{width:min(80%,440px);height:min(48%,210px);border-radius:14px;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 999px rgba(18,12,9,.35)}
+.scan-dica{position:absolute;left:8px;right:8px;top:10px;text-align:center;color:#fff;font-size:12.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none}
+.scan-ctrl{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.scan-ctrl button{all:unset;cursor:pointer;display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.6);color:#fff;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:99px}
+.scan-ctrl button:focus-visible{outline:2px solid var(--brand)}
+.scan-ctrl button.on{background:#F2C94C;color:var(--ink)}
+.scan-ctrl svg{width:16px;height:16px}
+.scan-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#F3E9E1;padding:24px;font-size:14px;line-height:1.5;background:#120C09}
 .scan-msg:empty{display:none}
-.scan-torch{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px}
-.scan-torch svg{width:16px;height:16px}
-.scan-torch.on{background:#F2C94C;color:var(--ink)}
-.scan-nocam{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-weight:600;font-size:14px;flex:none}
+.scan-nocam{grid-area:cam;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
 .scan-nocam svg{width:26px;height:26px;color:var(--brand)}
 .scan-nocam span{flex:1;min-width:160px}
-.scan-feed{padding:12px 16px 0;flex:none}
+.scan-feed{grid-area:feed;padding:12px 16px 0}
 .feed{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14.5px;min-height:46px}
 .feed svg{width:18px;height:18px;flex:none}
 .feed span{flex:1;min-width:0}
@@ -288,19 +294,66 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
 .feed.warn{background:var(--warn-soft);color:var(--warn)}
 .feed.idle{background:var(--surface);color:var(--muted);font-weight:600;border:1px dashed var(--line-2);font-size:13.5px}
 .feed:not(.idle){animation:pop .18s ease-out}
-.scan-manual{display:flex;gap:8px;padding:10px 16px;flex:none}
+.scan-manual{grid-area:manual;display:flex;gap:8px;padding:10px 16px}
 .scan-manual .input{flex:1;font-size:16px}
-.scan-body{flex:1;overflow:auto;padding:0 16px 8px;min-height:70px}
+.scan-body{grid-area:body;overflow:auto;padding:0 16px 8px;min-height:60px}
+.scan-lista-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0 6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.scan-lista-h b{font-size:14px}
+.scan-lista-h span{font-size:13px;color:var(--muted);font-weight:700}
 .scan-empty{color:var(--muted);font-size:13.5px;padding:14px 0}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
 .srow>b.money,.srow>b:last-child{text-align:right}
 .srow .qty,.cart-item .qty{display:flex;align-items:center;gap:4px}
 .t-warn{color:var(--warn)}
-.scan-f{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none}
+.scan-f{grid-area:foot;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .scan-f:empty{display:none}
 .scan-sum{display:flex;flex-direction:column;line-height:1.15}
 .scan-sum span{font-size:12.5px;color:var(--muted);font-weight:600}
 .scan-sum b{font-family:var(--fd);font-size:24px;letter-spacing:-.02em}
+@media (max-width:600px){.scan-bg{padding:0!important}.scan{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0}}
+/* Computador e celular deitado: câmera à esquerda, lista à direita */
+@media (min-width:760px),(orientation:landscape) and (max-height:560px){
+  .scan:not(.sem-cam){width:min(1040px,100%);height:min(680px,calc(100vh - 32px));height:min(680px,calc(100dvh - 32px));grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"cam head" "cam feed" "cam manual" "cam body" "cam foot"}
+  .scan:not(.sem-cam) .scan-cam{height:auto;min-height:0}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .scan-bg{padding:0!important}
+  .scan,.scan:not(.sem-cam){width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;padding-right:env(safe-area-inset-right)}
+  .scan-cam{margin-left:env(safe-area-inset-left)}
+  .scan-h{padding:8px 12px 8px 14px}.scan-h h3{font-size:16px}.scan-h p{display:none}
+  .scan-feed{padding:8px 12px 0}.scan-manual{padding:8px 12px}.scan-body{padding:0 12px 6px}
+  .feed{min-height:38px;padding:7px 10px;font-size:13.5px}
+  .scan-f{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .scan-sum b{font-size:20px}
+  .scan-f .btn.lg{padding:9px 14px;font-size:14.5px}
+  .scan-guia i{height:min(56%,210px)}
+}
+.vc-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--ok-soft);border:1px solid #CFE6D8}
+.vc-card.busca{background:var(--bg);border-color:var(--line)}
+.vc-card.vazio{background:var(--warn-soft);border-color:#EBCB8B}
+.vc-card>div{display:flex;flex-direction:column;min-width:0}
+.vc-card b{font-size:15.5px;line-height:1.3}
+.vc-card img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
+.vc-ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;color:var(--ink-2)}
+.vc-ic svg{width:22px;height:22px}
+.vc-ou{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:600}
+.vc-ou::before,.vc-ou::after{content:'';flex:1;height:1px;background:var(--line)}
+.vc-linha{display:flex;gap:8px}
+.vc-linha .input{flex:1}
+.et-intro{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;background:var(--bg);border-radius:14px;padding:14px;margin-bottom:14px}
+.et-intro p{font-size:14px;color:var(--ink-2);margin-top:4px}
+.et-ex{background:#fff;border:1px dashed var(--line-2);border-radius:10px;padding:8px;text-align:center}
+.et-ex svg{width:100%;height:auto;display:block}
+.et-ex small{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.et-h{font-size:14px;margin:16px 0 0}
+.et-mais{margin-top:14px}
+.et-mais summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);font-weight:600;padding:6px 0}
+.entrada-pend{background:var(--brand-soft);color:var(--ink);flex-wrap:wrap;align-items:center}
+.entrada-pend svg{color:var(--brand-d)}
+.entrada-pend>div:nth-child(2){flex:1;min-width:220px}
+.pname button.cod{all:unset;cursor:pointer;color:var(--brand-d);text-decoration:underline;text-underline-offset:2px;font-size:12px}
+.pname button.cod:focus-visible{outline:2px solid var(--brand)}
+@media (max-width:600px){.et-intro{grid-template-columns:1fr}.et-ex{max-width:220px}.vc-linha{flex-direction:column}}
 .pay.pay2{grid-template-columns:1fr 1fr;margin-bottom:0}
 .vc-novo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--line)}
 .re-all{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:10px 12px;background:var(--bg);border-radius:12px}
@@ -394,8 +447,6 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
   .login-form{align-items:start;padding:28px 20px}.pin-pad{grid-template-columns:repeat(3,70px)}.pin-pad button{width:70px;height:70px;font-size:26px}
 }
 @media (max-width:600px){
-  .scan-bg{padding:0!important}
-  .scan{width:100%;height:100%;max-height:none;border-radius:0}
   .re-row{grid-template-columns:1fr 1fr;position:relative}
   .re-row .re-name{grid-column:1/-1;padding-right:40px}
   .re-row label:nth-of-type(2){grid-column:1/-1;order:3}
@@ -409,6 +460,20 @@ tr.lots>td{background:#FFFBF7;padding:0 14px 16px}
   .tiles{grid-template-columns:1fr 1fr}
   .search{max-width:none}
   #toasts{left:16px;right:16px;bottom:90px}
+}
+/* Celular deitado: menu numa coluna à esquerda para sobrar altura */
+@media (max-width:900px) and (orientation:landscape) and (max-height:560px){
+  .bottomnav{top:0;bottom:0;right:auto;width:78px;flex-direction:column;justify-content:center;gap:2px;padding:8px 6px;padding-left:calc(6px + env(safe-area-inset-left))}
+  .bottomnav button{box-sizing:border-box;width:100%;padding:6px 2px}
+  .bottomnav svg{width:20px;height:20px}
+  main{padding:12px calc(16px + env(safe-area-inset-right)) 24px calc(94px + env(safe-area-inset-left))}
+  .top{margin-bottom:12px}.top h1{font-size:22px}.top p{display:none}
+  .top .icon-btn{width:36px;height:36px}
+  .hello{margin-bottom:12px}.hello h2{font-size:20px}
+  .stat{padding:12px 14px}.stat b{font-size:22px}
+  #toasts{left:auto;right:16px;bottom:16px;max-width:min(420px,calc(100vw - 120px))}
+  .modal{max-height:calc(100vh - 16px)}
+  .modal-bg{padding:8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -865,11 +930,12 @@ function renderEstoque() {
       <div class="search">${I.search}<input id="estBusca" class="input" placeholder="Buscar nome ou código" value="${esc(ui.estBusca)}" data-bind="estBusca" aria-label="Buscar produto"></div>
       <select id="estCat" class="input" style="width:auto" data-bind="estCat" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>${cats.map(c => `<option ${ui.estCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
       <div class="spacer"></div>
-      <button class="btn ghost" data-act="etiquetas">${I.printer} Etiquetas</button>
-      <button class="btn" data-act="novoLote">${I.plus} Entrada manual</button>
-      <button class="btn dark" data-act="escanearEntrada">${I.scan} Escanear entrada${entrada?.itens?.length ? ` (${entrada.itens.length})` : ''}</button>
+      <button class="btn ghost" data-act="etiquetas" title="Imprimir códigos para produtos sem código de barras">${I.printer} Etiquetas de código</button>
+      <button class="btn" data-act="novoLote" title="Registrar uma compra digitando produto, quantidade e validade">${I.plus} Entrada sem leitor</button>
+      <button class="btn dark" data-act="escanearEntrada" title="Registrar uma compra lendo os códigos de barras com a câmera">${I.scan} Entrada com leitor</button>
       <button class="btn primary" data-act="novoProduto">${I.plus} Novo produto</button>
     </div>
+    ${entrada?.itens?.length ? `<div class="callout entrada-pend">${I.scan}<div><b>Entrada com leitor em andamento.</b> ${plural(soma(entrada.itens, it => it.leituras * multDe(it)), 'unidade lida', 'unidades lidas')}, ainda fora do estoque. Termine para salvar.</div><div class="acts"><button class="btn sm" data-act="escanearEntrada">Continuar lendo</button><button class="btn sm primary" data-act="entRevisar">Conferir e salvar</button><button class="btn sm ghost danger" data-act="entDescartar">Descartar</button></div></div>` : ''}
     <p class="small muted" style="margin:-4px 0 12px">Estoque vale ${brl(valorVenda)} a preço de venda (custo de ${brl(valorCusto)}). Clique em “Lotes” para ver cada compra e sua validade.</p>
     ${!state.produtos.length ? `<div class="panel empty"><b>Nenhum produto cadastrado</b>Cadastre o primeiro produto com preço e, se quiser, a primeira compra com validade.<br><button class="btn primary" data-act="novoProduto">${I.plus} Novo produto</button> <button class="btn" data-act="exemplo">Carregar exemplo</button></div>` :
       !list.length ? `<div class="panel empty"><b>Nada encontrado</b>Tente outro nome ou limpe o filtro de categoria.</div>` : `
@@ -883,7 +949,7 @@ function linhaProduto(p) {
   const d = pl ? diasAte(pl.validade) : null;
   const lots = lotesDe(p.id).sort((a, b) => (b.dataCompra || '').localeCompare(a.dataCompra || ''));
   return `<tr class="${exp ? 'open' : ''}">
-    <td><div class="pname"><b>${esc(p.nome)}</b><span>${esc(p.categoria || 'Sem categoria')}</span>${(p.codigos || []).length ? `<span class="cod">${I.scan}${esc(p.codigos[0].codigo)}${p.codigos.length > 1 ? ` +${p.codigos.length - 1}` : ''}</span>` : `<span class="cod none">Sem código de barras</span>`}</div></td>
+    <td><div class="pname"><b>${esc(p.nome)}</b><span>${esc(p.categoria || 'Sem categoria')}</span>${(p.codigos || []).length ? `<span class="cod">${I.scan}${esc(p.codigos[0].codigo)}${p.codigos.length > 1 ? ` +${p.codigos.length - 1}` : ''}</span>` : `<button class="cod none" data-act="criarCodigo" data-id="${p.id}" title="Criar um código próprio para este produto">Sem código. Criar código</button>`}</div></td>
     <td class="num">${brl(p.precoVenda)}</td>
     <td class="num"><b>${disp}</b> <span class="tiny muted">mín. ${+p.estoqueMinimo || 0}</span>${venc ? `<div class="tiny" style="color:var(--bad);font-weight:700">+${venc} vencido${venc > 1 ? 's' : ''}</div>` : ''}</td>
     <td>${pl ? `<div class="small">${fmtD(pl.validade)}</div><span class="pill ${pillDe(nivel(d))}">${prazoTexto(d)}</span>` : '<span class="muted">—</span>'}</td>
@@ -1292,12 +1358,50 @@ function desenharGraficos(vs, ini, fim, ranking) {
 }
 
 /* ---------------- Código de barras ----------------
-   Leitura pela câmera do celular (html5-qrcode), por leitor USB/Bluetooth
+   Leitura pela câmera (leitor do aparelho + ZXing em WebAssembly), por leitor USB/Bluetooth
    (que "digita" o código) ou digitando o número. O código comum (EAN) só
    identifica o produto; a validade vem do código GS1 quando a caixa tiver
    (AI 17), senão é informada na revisão da entrada. */
-const SCAN_LIB = 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';
 const BARCODE_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js';
+const ZXING_URL = 'https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.7/dist/es/reader/index.js';
+const ZXING_WASM = 'https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.7/dist/reader/zxing_reader.wasm';
+const FORMATOS_NATIVOS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'data_matrix', 'qr_code'];
+const FORMATOS_ZX = ['EAN13', 'EAN8', 'UPCA', 'UPCE', 'Code128', 'Code39', 'ITF', 'DataMatrix', 'QRCode'];
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+let motorPromise = null;
+// Usa o leitor do próprio aparelho quando existe (Android) e o ZXing (WebAssembly) em todos.
+function carregarMotor() {
+  return motorPromise ??= (async () => {
+    let nativo = null, zx = null;
+    try {
+      if ('BarcodeDetector' in window) {
+        const sup = await window.BarcodeDetector.getSupportedFormats();
+        const f = FORMATOS_NATIVOS.filter(x => sup.includes(x));
+        if (f.includes('ean_13')) nativo = new window.BarcodeDetector({ formats: f });
+      }
+    } catch (e) { }
+    try {
+      const m = await import(ZXING_URL);
+      await m.prepareZXingModule({ overrides: { locateFile: (p, pre) => p.endsWith('.wasm') ? ZXING_WASM : pre + p }, fireImmediately: true });
+      zx = m.readBarcodes;
+    } catch (e) { if (!nativo) throw new Error('Sem internet para carregar o leitor.'); }
+    return { nativo, zx };
+  })().catch(e => { motorPromise = null; throw e; });
+}
+// Realce de nitidez na horizontal (barras verticais): recupera códigos levemente desfocados.
+function realcarImagem(id) {
+  const d = id.data, w = id.width, h = id.height, g = new Float32Array(w * h), o = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0, j = 0; i < w * h; i++, j += 4) g[i] = d[j] * .299 + d[j + 1] * .587 + d[j + 2] * .114;
+  for (let y = 0; y < h; y++) {
+    const r0 = y * w;
+    for (let x = 0; x < w; x++) {
+      const i = r0 + x, l = g[x > 0 ? i - 1 : i], r = g[x < w - 1 ? i + 1 : i], v = g[i] * 3 - l - r, j = i * 4;
+      o[j] = o[j + 1] = o[j + 2] = v; o[j + 3] = 255;
+    }
+  }
+  return new ImageData(o, w, h);
+}
 const libsCarregando = {};
 function carregarScript(url, global) {
   if (window[global]) return Promise.resolve(window[global]);
@@ -1327,7 +1431,11 @@ function gs1Data(v) {
   return `${y}-${pad(m)}-${pad(d)}`;
 }
 function parseGS1(s) {
-  s = s.replace(/[()]/g, '');
+  if (/^\(\d{2,4}\)/.test(s)) {
+    const ai = {}; for (const m of s.matchAll(/\((\d{2,4})\)([^(]*)/g)) ai[m[1]] = m[2].trim();
+    if (!/^\d{14}$/.test(ai['01'] || '')) return null;
+    return { codigo: ai['01'], validade: gs1Data(ai['17'] || '') || gs1Data(ai['15'] || ''), lote: ai['10'] || '' };
+  }
   if (!/^01\d{14}/.test(s)) return null;
   const out = { codigo: s.slice(2, 16), validade: '', lote: '' }, GS = '\x1d';
   const fixos = { '02': 14, '11': 6, '12': 6, '13': 6, '15': 6, '16': 6, '17': 6, '20': 2 };
@@ -1359,21 +1467,49 @@ function gerarCodigoInterno(extra = []) {
   do { const b = '2900' + String(n++).padStart(8, '0'); code = b + eanDV(b); } while (usados.has(chaveCod(code)));
   return code;
 }
-async function nomePeloCodigo(codigo) {
-  if (!/^\d{8,14}$/.test(codigo) || /^2\d{12}$/.test(codigo)) return '';
-  try {
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
-    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${codigo}.json?fields=product_name,product_name_pt,brands,quantity`, { signal: ctl.signal });
-    clearTimeout(t);
-    const j = await r.json(); const p = j?.product;
-    if (j?.status !== 1 || !p) return '';
-    let nome = String(p.product_name_pt || p.product_name || '').trim(); if (!nome) return '';
-    const marca = String(p.brands || '').split(',')[0].trim();
-    if (marca && !norm(nome).includes(norm(marca))) nome += ' ' + marca;
-    if (p.quantity && !norm(nome).includes(norm(p.quantity))) nome += ' ' + String(p.quantity).trim();
-    return nome.slice(0, 80);
-  } catch (e) { return ''; }
+/* Nome do produto pelo código: primeiro a função do próprio site na Vercel
+   (/api/produto, que consulta o Cosmos e o Open Food Facts); se ela não
+   existir, consulta o Open Food Facts direto. */
+const GTIN_CACHE = 'cafe-hermom-gtin';
+function capitalizar(s) {
+  s = String(s || '').trim(); if (!s || s !== s.toUpperCase()) return s;
+  const menores = ['de', 'da', 'do', 'das', 'dos', 'e', 'com', 'sem', 'em', 'para', 'c/', 's/', 'p/'];
+  return s.toLowerCase().split(/\s+/).map((w, i) => /\d/.test(w) || (i && menores.includes(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
+function nomeCompleto(r) {
+  let n = r.nome;
+  const sem = t => norm(t).replace(/[\s.-]/g, '');
+  if (r.marca && !sem(n).includes(sem(r.marca))) n += ' ' + r.marca;
+  if (r.quantidade && !sem(n).includes(sem(r.quantidade))) n += ' ' + r.quantidade;
+  return n.slice(0, 90);
+}
+async function buscarOFF(codigo) {
+  try {
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${codigo}.json?fields=product_name_pt,product_name,generic_name_pt,brands,quantity,image_front_small_url`, { signal: AbortSignal.timeout?.(6000) });
+    const j = await r.json(), p = j?.product;
+    if (j?.status !== 1 || !p) return null;
+    const nome = String(p.product_name_pt || p.product_name || p.generic_name_pt || '').trim(); if (!nome) return null;
+    return { nome, marca: String(p.brands || '').split(',')[0].trim(), quantidade: String(p.quantity || '').trim(), imagem: p.image_front_small_url || '', fonte: 'Open Food Facts' };
+  } catch (e) { return null; }
+}
+async function buscarProdutoPorCodigo(codigo) {
+  codigo = String(codigo || '').trim();
+  if (!/^\d{8,14}$/.test(codigo) || /^2\d{12}$/.test(codigo)) return null; // códigos próprios (2...) não estão em bases públicas
+  let cache = {};
+  try { cache = JSON.parse(lsGet(GTIN_CACHE) || '{}'); } catch (e) { }
+  const c = cache[codigo];
+  if (c && (c.r || Date.now() - c.t < 2 * 864e5)) return c.r;
+  let r = null, viaApi = false;
+  try {
+    const resp = await fetch(`/api/produto?codigo=${codigo}`, { signal: AbortSignal.timeout?.(9000) });
+    if (resp.ok && /json/.test(resp.headers.get('content-type') || '')) { const j = await resp.json(); viaApi = true; r = j.encontrado ? j : null; }
+  } catch (e) { }
+  if (!viaApi) r = await buscarOFF(codigo);
+  if (r) { r = { nome: capitalizar(r.nome), marca: capitalizar(r.marca || ''), quantidade: r.quantidade || '', imagem: r.imagem || '', fonte: r.fonte || '' }; r.completo = nomeCompleto(r); }
+  try { cache[codigo] = { r, t: Date.now() }; const ks = Object.keys(cache); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(k => delete cache[k]); lsSet(GTIN_CACHE, JSON.stringify(cache)); } catch (e) { }
+  return r;
+}
+async function nomePeloCodigo(codigo) { return (await buscarProdutoPorCodigo(codigo))?.completo || ''; }
 function salvarCodigos(p, codigos) {
   p.codigos = codigos; // atualiza a tela na hora; o Firebase confirma em seguida
   return commit([{ type: 'update', col: 'produtos', id: p.id, data: { codigos } }]);
@@ -1399,9 +1535,19 @@ function abrirScanner({ titulo, sub = '', continuo = true, camera = true, onCode
   scanAtual?.close();
   try { actx ??= new (window.AudioContext || window.webkitAudioContext)(); actx.resume?.(); } catch (e) { }
   const el = document.createElement('div'); el.className = 'modal-bg scan-bg';
-  el.innerHTML = `<div class="scan" role="dialog" aria-modal="true" aria-label="${esc(titulo)}">
+  el.innerHTML = `<div class="scan ${camera ? '' : 'sem-cam'}" role="dialog" aria-modal="true" aria-label="${esc(titulo)}">
     <div class="scan-h"><div><h3>${esc(titulo)}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}</div><button class="icon-btn" type="button" data-scan-close aria-label="Fechar leitor">${I.x}</button></div>
-    ${camera ? `<div class="scan-cam" id="scanCam"><div id="scanReader"></div><div class="scan-msg" id="scanMsg">Abrindo a câmera…</div><button class="scan-torch hidden" id="scanTorch" type="button">${I.torch}<span>Lanterna</span></button></div>`
+    ${camera ? `<div class="scan-cam" id="scanCam">
+        <video id="scanVideo" playsinline muted autoplay></video>
+        <div class="scan-guia" aria-hidden="true"><i></i></div>
+        <div class="scan-dica" id="scanDica">Centralize o código no quadro</div>
+        <div class="scan-msg" id="scanMsg">Abrindo a câmera…</div>
+        <div class="scan-ctrl">
+          <button type="button" class="hidden" id="scanTorch">${I.torch}<span>Lanterna</span></button>
+          <button type="button" class="hidden" id="scanZoom">${I.search}<span>Aproximar</span></button>
+          <button type="button" class="hidden" id="scanTrocar">${I.undo}<span>Trocar câmera</span></button>
+        </div>
+      </div>`
     : `<div class="scan-nocam">${I.scan}<span>Passe os produtos no leitor de código de barras.</span><button class="btn sm" type="button" data-scan-cam>Usar a câmera</button></div>`}
     <div class="scan-feed" id="scanFeed" aria-live="polite"><div class="feed idle">${continuo ? 'Aguardando leitura. Cada código lido entra na lista.' : 'Aponte a câmera para o código de barras.'}</div></div>
     <form class="scan-manual" id="scanManual"><input class="input" id="scanCode" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Ou digite o número do código" aria-label="Digitar código"><button class="btn" type="submit">Adicionar</button></form>
@@ -1410,21 +1556,25 @@ function abrirScanner({ titulo, sub = '', continuo = true, camera = true, onCode
   </div>`;
   $('#modalRoot').appendChild(el);
   const prev = document.activeElement;
-  let leitor = null, torch = null, torchOn = false, fechado = false, ultimo = '', tVisto = 0, tQualquer = 0, acaoFeed = null;
+  const video = el.querySelector('#scanVideo'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  let stream = null, track = null, motor = null, timer = null, passo = 0, fechado = false, ligando = false;
+  let ultimo = '', tVisto = 0, tQualquer = 0, acaoFeed = null, torchOn = false, zoomCaps = null, zoomOn = false, cams = [];
   const api = {
     el,
     refresh() { if (fechado) return; el.querySelector('#scanBody').innerHTML = painel(); el.querySelector('#scanFoot').innerHTML = rodape(); },
     injetar: txt => tratar(txt, true),
+    mostrar: r => { if (!fechado) feed(r); },
+    get ultimo() { return ultimo; },
     async close() {
       if (fechado) return; fechado = true;
       if (scanAtual === api) scanAtual = null;
-      try { if (leitor?.isScanning) await leitor.stop(); } catch (e) { }
-      try { leitor?.clear(); } catch (e) { }
-      el.remove(); prev?.focus?.(); onClose?.();
+      pararCamera(); document.removeEventListener('visibilitychange', aoMudarVisibilidade);
+      el.remove(); prev?.focus?.(); onClose?.(); render();
     },
   };
   el._close = api.close;
   scanAtual = api;
+  const msg = html => { const m = el.querySelector('#scanMsg'); if (m) m.innerHTML = html; };
   function feed(r) {
     acaoFeed = r.acao || null;
     el.querySelector('#scanFeed').innerHTML = `<div class="feed ${r.tipo || (r.ok ? 'ok' : 'bad')}">${r.ok ? I.check : I.alert}<span>${esc(r.msg)}</span>${r.acao ? `<button class="btn sm" type="button" data-feed-acao>${esc(r.acao.rotulo)}</button>` : ''}</div>`;
@@ -1449,47 +1599,105 @@ function abrirScanner({ titulo, sub = '', continuo = true, camera = true, onCode
     if (!continuo && r.ok) { api.close(); return; }
     api.refresh();
   }
-  async function iniciarCamera() {
-    const msg = el.querySelector('#scanMsg'); if (!msg) return;
-    msg.textContent = 'Abrindo a câmera…';
-    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { msg.innerHTML = '<div>A câmera só funciona no site publicado (endereço com https).<br>Digite o código abaixo.</div>'; return; }
-    try {
-      await carregarScript(SCAN_LIB, 'Html5Qrcode');
-      if (fechado) return;
-      try { leitor?.clear(); } catch (e) { }
-      const F = window.Html5QrcodeSupportedFormats;
-      leitor = new window.Html5Qrcode('scanReader', {
-        verbose: false,
-        formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF, F.DATA_MATRIX, F.QR_CODE],
-        experimentalFeatures: { useBarCodeDetectorIfSupported: true },
-      });
-      await leitor.start({ facingMode: 'environment' }, {
-        fps: 12, aspectRatio: 4 / 3, disableFlip: true,
-        qrbox: (w, h) => ({ width: Math.max(160, Math.floor(Math.min(w * 0.88, 440))), height: Math.max(90, Math.floor(Math.min(h * 0.46, 180))) }),
-      }, txt => tratar(txt), () => { });
-      if (fechado) { try { await leitor.stop(); } catch (e) { } return; }
-      msg.textContent = '';
-      try { const tf = leitor.getRunningTrackCameraCapabilities().torchFeature(); if (tf.isSupported()) { torch = tf; el.querySelector('#scanTorch').classList.remove('hidden'); } } catch (e) { }
-    } catch (err) {
-      const n = String(err?.name || '') + ' ' + String(err?.message || err || '');
-      const txt = /NotAllowed|Permission|denied/i.test(n) ? 'O navegador bloqueou a câmera. Libere o acesso à câmera para este site nas permissões e tente de novo.'
-        : /NotFound|not found|Overconstrained|no camera/i.test(n) ? 'Nenhuma câmera encontrada neste aparelho. Digite o código abaixo ou use um leitor USB.'
-        : /NotReadable|in use|Could not start/i.test(n) ? 'A câmera está sendo usada por outro app. Feche-o e tente de novo.'
-        : /internet|carregar/i.test(n) ? 'Sem internet para abrir o leitor. Digite o código abaixo.'
-        : 'Não foi possível abrir a câmera.';
-      msg.innerHTML = `<div>${esc(txt)}<br><button class="btn sm" type="button" data-scan-retry style="margin-top:12px">Tentar de novo</button></div>`;
-    }
+
+  /* Leitura: alterna estratégias a cada quadro (imagem inteira, realçada e
+     recorte central ampliado), o que ajuda com códigos pequenos e webcams. */
+  async function analisar() {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh || video.readyState < 2) return null;
+    const lista = motor.nativo ? (motor.zx ? [['n', 1, 0], ['z', 1, 1], ['n', .5, 0], ['z', .5, 1], ['z', 1, 0]] : [['n', 1, 0], ['n', .5, 0]])
+      : [['z', 1, 0], ['z', 1, 1], ['z', .5, 1], ['z', .5, 0]];
+    const [tipo, rec, realce] = lista[passo++ % lista.length];
+    const sw = vw * rec, sh = vh * rec, sc = Math.min(rec < 1 ? 2 : 1, 1280 / sw);
+    cv.width = Math.round(sw * sc); cv.height = Math.round(sh * sc);
+    cx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, cv.width, cv.height);
+    if (tipo === 'n') { const r = await motor.nativo.detect(cv); return r[0]?.rawValue || null; }
+    let img = cx.getImageData(0, 0, cv.width, cv.height);
+    if (realce) img = realcarImagem(img);
+    const res = await motor.zx(img, { formats: FORMATOS_ZX, tryHarder: true, tryRotate: true, tryDownscale: true, maxNumberOfSymbols: 1 });
+    return res.find(b => b.isValid)?.text || null;
   }
+  async function loop() {
+    timer = null;
+    if (fechado || !stream) return;
+    try { const txt = await analisar(); if (txt) tratar(txt); } catch (e) { }
+    if (!fechado && stream) timer = setTimeout(loop, 60);
+  }
+  function pararCamera() {
+    clearTimeout(timer); timer = null;
+    try { stream?.getTracks().forEach(t => t.stop()); } catch (e) { }
+    stream = null; track = null;
+    if (video) video.srcObject = null;
+  }
+  function botoesCamera() {
+    el.querySelector('#scanTorch')?.classList.toggle('hidden', !track?.getCapabilities?.()?.torch);
+    el.querySelector('#scanZoom')?.classList.toggle('hidden', !zoomCaps);
+    el.querySelector('#scanTrocar')?.classList.toggle('hidden', cams.length < 2);
+  }
+  async function ligarCamera(deviceId = null) {
+    if (ligando || fechado) return; ligando = true;
+    pararCamera(); msg('Abrindo a câmera…'); torchOn = zoomOn = false;
+    const motorP = carregarMotor();
+    try {
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('inseguro');
+      const salvo = deviceId || lsGet('cafe-hermom-camera');
+      const base = { width: { ideal: 1920 }, height: { ideal: 1080 } };
+      const pedir = video => navigator.mediaDevices.getUserMedia({ audio: false, video });
+      try { stream = await pedir(salvo ? { ...base, deviceId: { exact: salvo } } : { ...base, facingMode: { ideal: 'environment' } }); }
+      catch (e) {
+        if (/NotAllowed|Security/.test(e.name)) throw e;
+        if (salvo) { try { localStorage.removeItem('cafe-hermom-camera'); } catch (x) { } }
+        try { stream = await pedir({ ...base, facingMode: { ideal: 'environment' } }); } catch (e2) { if (/NotAllowed|Security/.test(e2.name)) throw e2; stream = await pedir(true); }
+      }
+      if (fechado) { pararCamera(); return; }
+      track = stream.getVideoTracks()[0];
+      video.srcObject = stream;
+      await video.play().catch(() => { });
+      const st = track.getSettings?.() || {}, caps = track.getCapabilities?.() || {};
+      const movel = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+      video.classList.toggle('espelho', st.facingMode === 'user' || (!st.facingMode && !movel));
+      if (caps.focusMode?.includes?.('continuous')) await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => { });
+      zoomCaps = caps.zoom && caps.zoom.max >= 1.6 ? caps.zoom : null;
+      try { cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); } catch (e) { cams = []; }
+      botoesCamera();
+      msg('');
+      el.querySelector('#scanDica').textContent = movel ? 'Centralize o código no quadro' : 'Webcam: afaste o produto uns 20 cm e mantenha parado';
+      try { motor = await motorP; } catch (e) { msg(`<div>Sem internet para carregar o leitor. Digite o código abaixo.<br><button class="btn sm" type="button" data-scan-retry style="margin-top:12px">Tentar de novo</button></div>`); return; }
+      if (!fechado) loop();
+    } catch (err) {
+      pararCamera();
+      const n = String(err?.name || '') + ' ' + String(err?.message || err || '');
+      const txt = /inseguro/.test(n) ? 'A câmera só funciona no site publicado (endereço com https). Digite o código abaixo.'
+        : /NotAllowed|Permission|denied|Security/i.test(n) ? 'O navegador bloqueou a câmera. Toque no cadeado ao lado do endereço do site, permita a câmera e tente de novo.'
+        : /NotFound|not found|Overconstrained|DevicesNotFound/i.test(n) ? 'Nenhuma câmera encontrada neste aparelho. Digite o código abaixo ou use um leitor USB.'
+        : /NotReadable|in use|Could not start|TrackStart/i.test(n) ? 'A câmera está sendo usada por outro programa (videochamada, por exemplo). Feche-o e tente de novo.'
+        : 'Não foi possível abrir a câmera.';
+      msg(`<div>${esc(txt)}<br><button class="btn sm" type="button" data-scan-retry style="margin-top:12px">Tentar de novo</button></div>`);
+    } finally { ligando = false; }
+  }
+  function aoMudarVisibilidade() {
+    if (!camera || fechado) return;
+    if (document.visibilityState === 'hidden') pararCamera();
+    else if (!stream) ligarCamera();
+  }
+  document.addEventListener('visibilitychange', aoMudarVisibilidade);
   el.addEventListener('click', e => {
+    const b = e.target.closest('button');
     if (e.target.closest('[data-scan-close]')) api.close();
     else if (e.target.closest('[data-feed-acao]') && acaoFeed) acaoFeed.fn();
-    else if (e.target.closest('[data-scan-retry]')) iniciarCamera();
+    else if (e.target.closest('[data-scan-retry]')) ligarCamera();
     else if (e.target.closest('[data-scan-cam]')) { const o = { titulo, sub, continuo, camera: true, onCode, painel, rodape, onClose }; api.close().then(() => abrirScanner(o)); }
-    else if (e.target.closest('#scanTorch') && torch) torch.apply(!torchOn).then(() => { torchOn = !torchOn; el.querySelector('#scanTorch').classList.toggle('on', torchOn); }).catch(() => { });
+    else if (b?.id === 'scanTorch' && track) track.applyConstraints({ advanced: [{ torch: !torchOn }] }).then(() => { torchOn = !torchOn; b.classList.toggle('on', torchOn); }).catch(() => toast('Este aparelho não liberou a lanterna.', 'bad'));
+    else if (b?.id === 'scanZoom' && track && zoomCaps) { const z = zoomOn ? Math.max(zoomCaps.min || 1, 1) : Math.min(zoomCaps.max, 2); track.applyConstraints({ advanced: [{ zoom: z }] }).then(() => { zoomOn = !zoomOn; b.classList.toggle('on', zoomOn); }).catch(() => { }); }
+    else if (b?.id === 'scanTrocar' && cams.length > 1) {
+      const atual = track?.getSettings?.().deviceId, i = cams.findIndex(c => c.deviceId === atual), prox = cams[(i + 1) % cams.length];
+      lsSet('cafe-hermom-camera', prox.deviceId); ligarCamera(prox.deviceId);
+      toast(prox.label ? `Câmera: ${prox.label}` : 'Câmera trocada');
+    }
   });
   el.addEventListener('mousedown', e => { if (e.target === el) api.close(); });
   el.querySelector('#scanManual').addEventListener('submit', e => { e.preventDefault(); const i = el.querySelector('#scanCode'); tratar(i.value, true); i.value = ''; });
-  if (camera) iniciarCamera(); else setTimeout(() => el.querySelector('#scanCode')?.blur(), 0);
+  if (camera) ligarCamera();
   return api;
 }
 
@@ -1497,7 +1705,12 @@ function abrirScanner({ titulo, sub = '', continuo = true, camera = true, onCode
 function addAoCarrinho(pid, q) { const it = cart.itens.find(i => i.produtoId === pid); it ? (it.qtd += q) : cart.itens.push({ produtoId: pid, qtd: q }); }
 function processarVenda(raw) {
   const { codigo } = lerCodigo(raw), f = acharCodigo(codigo);
-  if (!f) return { ok: false, msg: `Código ${codigo} não cadastrado`, acao: { rotulo: 'Cadastrar', fn: () => vincularCodigo(codigo, { onDone: () => setTimeout(() => scanAtual ? scanAtual.injetar(codigo) : processarVendaToast(codigo), 250) }) } };
+  if (!f) {
+    const acao = { rotulo: 'Cadastrar', fn: () => vincularCodigo(codigo, { onDone: () => setTimeout(() => scanAtual ? scanAtual.injetar(codigo) : processarVendaToast(codigo), 250) }) };
+    const lido = String(raw).trim();
+    buscarProdutoPorCodigo(codigo).then(r => { if (r && scanAtual?.ultimo === lido) scanAtual.mostrar({ ok: false, tipo: 'warn', msg: `Ainda não cadastrado: ${r.completo}`, acao }); });
+    return { ok: false, tipo: 'warn', msg: `Código ${codigo} ainda não cadastrado`, acao };
+  }
   const { p, qtd } = f, livre = dispDe(p.id) - noCarrinho(p.id);
   if (livre < qtd) return { ok: false, msg: livre <= 0 ? `${p.nome} está sem estoque` : `${p.nome}: só ${livre} em estoque` };
   addAoCarrinho(p.id, qtd); render();
@@ -1521,8 +1734,8 @@ function escanearVenda(camera = true) {
     titulo: 'Escanear produtos', sub: 'Cada código lido soma no pedido.', camera, onCode: processarVenda,
     painel: () => {
       const itens = cart.itens.map((i, idx) => ({ ...i, idx, p: prod(i.produtoId) })).filter(i => i.p);
-      if (!itens.length) return '<p class="scan-empty">O pedido está vazio.</p>';
-      return itens.reverse().map(i => `<div class="srow"><div><b>${esc(i.p.nome)}</b><div class="tiny muted">${brl(i.p.precoVenda)} cada</div></div>
+      if (!itens.length) return '<p class="scan-empty">O pedido está vazio. Cada produto lido aparece aqui.</p>';
+      return `<div class="scan-lista-h"><b>Pedido</b><span>${plural(soma(itens, i => i.qtd), 'item', 'itens')}</span></div>` + itens.reverse().map(i => `<div class="srow"><div><b>${esc(i.p.nome)}</b><div class="tiny muted">${brl(i.p.precoVenda)} cada</div></div>
         <div class="qty"><button data-act="cartQtd" data-i="${i.idx}" data-d="-1" aria-label="Diminuir">${I.minus}</button><span>${i.qtd}</span><button data-act="cartQtd" data-i="${i.idx}" data-d="1" aria-label="Aumentar">${I.plus}</button></div>
         <b class="money">${brl(i.qtd * i.p.precoVenda)}</b></div>`).join('');
     },
@@ -1565,17 +1778,17 @@ function vincularEntrada(it) {
 function escanearEntrada(camera = true) {
   entrada ??= { itens: [], dataCompra: hoje(), obs: '' };
   return abrirScanner({
-    titulo: 'Entrada por leitura', sub: 'Passe cada unidade ou pacote que chegou. Depois você informa as validades.', camera, onCode: processarEntrada,
+    titulo: 'Entrada com leitor', sub: 'Passo 1 de 2: passe o código de cada produto que chegou da compra. Pacote fechado conta todas as unidades.', camera, onCode: processarEntrada,
     painel: () => {
-      if (!entrada?.itens.length) return '<p class="scan-empty">Nada lido ainda.</p>';
-      return entrada.itens.map((it, i) => { const p = prod(it.produtoId), m = multDe(it); return `<div class="srow"><div>
+      if (!entrada?.itens.length) return '<p class="scan-empty">Nada lido ainda. Aponte para o código de barras do primeiro produto.</p>';
+      return `<div class="scan-lista-h"><b>Itens lidos</b><span>${plural(soma(entrada.itens, it => it.leituras * multDe(it)), 'unidade', 'unidades')}</span></div>` + entrada.itens.map((it, i) => { const p = prod(it.produtoId), m = multDe(it); return `<div class="srow"><div>
           ${p ? `<b>${esc(p.nome)}</b>` : `<b class="t-warn">Código não cadastrado</b>${it.sugestao ? `<div class="tiny">Parece ser: ${esc(it.sugestao)}</div>` : ''}`}
           <div class="tiny muted">${esc(it.codigo)}${m > 1 ? `, pacote com ${m}` : ''}${it.validade ? `, validade ${fmtD(it.validade)}` : ''}</div>
           ${p ? '' : `<button class="btn sm" data-act="entVinc" data-i="${i}" style="margin-top:6px">Cadastrar</button>`}</div>
         <div class="qty"><button data-act="entQtd" data-i="${i}" data-d="-1" aria-label="Diminuir">${I.minus}</button><span>${it.leituras}</span><button data-act="entQtd" data-i="${i}" data-d="1" aria-label="Aumentar">${I.plus}</button></div>
         <b class="money">${it.leituras * m} un.</b></div>`; }).join('');
     },
-    rodape: () => { const n = soma(entrada?.itens || [], it => it.leituras * multDe(it)); return `<div class="scan-sum"><span>Total lido</span><b>${plural(n, 'unidade', 'unidades')}</b></div><button class="btn primary lg" data-act="entRevisar" ${n ? '' : 'disabled'}>Informar validades</button>`; },
+    rodape: () => { const n = soma(entrada?.itens || [], it => it.leituras * multDe(it)); return `<div class="scan-sum"><span>Total lido</span><b>${plural(n, 'unidade', 'unidades')}</b></div><button class="btn primary lg" data-act="entRevisar" ${n ? '' : 'disabled'}>Próximo: validades</button>`; },
   });
 }
 let revisaoAtual = null;
@@ -1600,8 +1813,8 @@ function revisarEntrada() {
       <p class="hint" style="margin-top:8px">Deixe a validade vazia para itens que não vencem.</p>`;
   };
   const { el, close } = modal({
-    title: 'Revisar entrada', sub: 'Confira as quantidades e informe a validade de cada produto.', size: 'wide', body: corpo(),
-    foot: `<button class="btn" type="button" id="reMais">${I.scan} Escanear mais</button><button class="btn danger" type="button" id="reDescartar">Descartar leitura</button><button class="btn primary" type="button" id="reOk">${I.check} Registrar entrada</button>`,
+    title: 'Conferir e salvar no estoque', sub: 'Passo 2 de 2: confira as quantidades e informe a validade de cada produto. Nada entra no estoque até você tocar em Salvar no estoque.', size: 'wide', body: corpo(),
+    foot: `<button class="btn" type="button" id="reMais">${I.scan} Voltar ao leitor</button><button class="btn danger" type="button" id="reDescartar">Descartar tudo</button><button class="btn primary" type="button" id="reOk">${I.check} Salvar no estoque</button>`,
   });
   const desenhar = () => { el.querySelector('.modal-b').innerHTML = corpo(); };
   revisaoAtual = { refresh: desenhar };
@@ -1642,62 +1855,92 @@ function revisarEntrada() {
   });
 }
 
-/* Liga um código novo a um produto (existente ou novo) */
+/* Liga um código novo a um produto (novo ou já cadastrado) */
 function vincularCodigo(codigo, { sugestao = '', onDone } = {}) {
   const porCat = {}; produtosOrdenados().forEach(p => (porCat[p.categoria || 'Outros'] ??= []).push(p));
+  const temProdutos = state.produtos.length > 0;
   modal({
-    title: 'Código novo', sub: `O código ${esc(codigo)} ainda não está cadastrado.${sugestao ? ` Parece ser: ${esc(sugestao)}.` : ''}`,
+    title: 'Código ainda não cadastrado', sub: `Código ${esc(codigo)}`,
     body: `<div class="row">
-      ${state.produtos.length ? `<div class="field"><label for="vcProd">É de qual produto?</label><select class="input" id="vcProd"><option value="">Selecione o produto</option>${Object.keys(porCat).sort().map(c => `<optgroup label="${esc(c)}">${porCat[c].map(p => `<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</optgroup>`).join('')}</select></div>` : ''}
+      <div id="vcAchado"><div class="vc-card busca"><span class="vc-ic">${I.search}</span><div><b>Procurando o nome do produto…</b><span class="tiny muted">Consultando as bases públicas de produtos</span></div></div></div>
       <div class="field"><span class="lbl">Esse código é da</span><div class="pay pay2"><label><input type="radio" name="vcTipo" value="unidade" checked>Unidade</label><label><input type="radio" name="vcTipo" value="pacote">Pacote fechado</label></div></div>
       <div class="field hidden" id="vcQtdBox"><label for="vcQtd">Quantas unidades vêm no pacote?</label><input class="input" id="vcQtd" type="number" min="2" step="1" value="12"></div>
-      <div class="vc-novo"><span class="small muted">${state.produtos.length ? 'Não está na lista?' : 'Nenhum produto cadastrado ainda.'}</span><button class="btn sm" type="button" id="vcNovo">${I.plus} Cadastrar produto novo</button></div>
+      <button class="btn primary lg" type="button" id="vcNovo">${I.plus} Cadastrar como produto novo</button>
+      ${temProdutos ? `<div class="vc-ou"><span>ou</span></div>
+      <div class="field"><label for="vcProd">É um produto que já está cadastrado? Escolha para ligar o código a ele</label>
+        <div class="vc-linha"><select class="input" id="vcProd"><option value="">Selecione o produto</option>${Object.keys(porCat).sort().map(c => `<optgroup label="${esc(c)}">${porCat[c].map(p => `<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</optgroup>`).join('')}</select><button class="btn" type="button" id="vcOk">Ligar código</button></div></div>` : ''}
     </div>`,
-    foot: `<button class="btn" data-close>Cancelar</button>${state.produtos.length ? `<button class="btn primary" type="button" id="vcOk">${I.check} Vincular código</button>` : ''}`,
+    foot: `<button class="btn" data-close>Cancelar</button>`,
     onMount: (el, close) => {
+      let achado = null;
       const qtdSel = () => el.querySelector('input[name=vcTipo]:checked').value === 'pacote' ? Math.max(2, Math.floor(+el.querySelector('#vcQtd').value || 2)) : 1;
+      const box = el.querySelector('#vcAchado');
+      if (/^2\d{12}$/.test(codigo)) box.innerHTML = '';
+      else buscarProdutoPorCodigo(codigo).then(r => {
+        achado = r; if (!el.isConnected) return;
+        box.innerHTML = r
+          ? `<div class="vc-card">${r.imagem ? `<img src="${esc(r.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="vc-ic">${I.box}</span>`}<div><span class="tiny muted">Encontramos este produto</span><b>${esc(r.completo)}</b><span class="tiny muted">Fonte: ${esc(r.fonte)}</span></div></div>`
+          : `<div class="vc-card vazio"><span class="vc-ic">${I.search}</span><div><b>Não achamos o nome deste código</b><span class="tiny muted">Nem todo produto está nas bases públicas. Você digita o nome no cadastro.</span></div></div>`;
+      });
       el.addEventListener('change', e => { if (e.target.name === 'vcTipo') el.querySelector('#vcQtdBox').classList.toggle('hidden', e.target.value !== 'pacote'); });
-      el.querySelector('#vcNovo').addEventListener('click', () => { const qtd = qtdSel(); close(); formProduto(null, { codigo, qtd, nomeInicial: sugestao, onSaved: p => onDone?.(p, qtd) }); });
+      el.querySelector('#vcNovo').addEventListener('click', () => { const qtd = qtdSel(); close(); formProduto(null, { codigo, qtd, nomeInicial: achado?.completo || sugestao, onSaved: p => onDone?.(p, qtd) }); });
       el.querySelector('#vcOk')?.addEventListener('click', () => run(async () => {
         const p = prod(el.querySelector('#vcProd').value); if (!p) throw new Error('Selecione o produto.');
         const dono = acharCodigo(codigo); if (dono) throw new Error(`Esse código já é de ${dono.p.nome}.`);
         const qtd = qtdSel();
         await salvarCodigos(p, [...(p.codigos || []), { codigo, tipo: qtd > 1 ? 'pacote' : 'unidade', qtd, interno: false }]);
-        close(); toast(`Código vinculado a ${p.nome}`, 'ok'); onDone?.(p, qtd);
+        close(); toast(`Código ligado a ${p.nome}`, 'ok'); onDone?.(p, qtd);
       }));
     },
   });
 }
 
-/* Etiquetas com código próprio para imprimir */
+/* Etiquetas com código próprio, para o que não tem código de fábrica */
 function modalEtiquetas() {
   if (!state.produtos.length) return toast('Cadastre produtos antes de imprimir etiquetas.', 'bad');
-  const sel = {};
-  produtosOrdenados().forEach(p => { if ((p.codigos || []).some(c => c.interno)) sel[p.id] = 1; });
-  let comPreco = true;
-  const corpo = () => `<label class="chk"><input type="checkbox" id="etPreco" ${comPreco ? 'checked' : ''}> Mostrar o preço na etiqueta</label>
-    <div class="et-list">${produtosOrdenados().map(p => { const c = (p.codigos || []).find(x => (+x.qtd || 1) === 1) || (p.codigos || [])[0]; return `<div class="et-row">
-      <label class="chk"><input type="checkbox" data-et="${p.id}" ${sel[p.id] ? 'checked' : ''} ${c ? '' : 'disabled'}><span><b>${esc(p.nome)}</b><span class="tiny muted">${c ? esc(c.codigo) + (c.interno ? ', código próprio' : '') : 'Sem código de barras'}</span></span></label>
-      ${c ? `<label class="mini et-n"><span>Cópias</span><input class="input" type="number" min="1" max="99" data-etn="${p.id}" value="${sel[p.id] || 1}"></label>` : `<button class="btn sm" type="button" data-etgerar="${p.id}">${I.tag} Gerar código</button>`}
-    </div>`; }).join('')}</div>`;
+  const sel = {}; let comPreco = true, maisAberto = false;
+  const semFabrica = p => !(p.codigos || []).some(c => !c.interno);
+  const codDe = p => (p.codigos || []).find(x => (+x.qtd || 1) === 1) || (p.codigos || [])[0];
+  produtosOrdenados().forEach(p => { if (semFabrica(p) && codDe(p)) sel[p.id] = 1; });
+  const linha = p => { const c = codDe(p); return `<div class="et-row">
+      <label class="chk"><input type="checkbox" data-et="${p.id}" ${sel[p.id] ? 'checked' : ''} ${c ? '' : 'disabled'}><span><b>${esc(p.nome)}</b><span class="tiny muted">${c ? esc(c.codigo) + (c.interno ? ', código próprio' : ', código de fábrica') : 'Ainda sem código'}</span></span></label>
+      ${c ? `<label class="mini et-n"><span>Cópias</span><input class="input" type="number" min="1" max="99" data-etn="${p.id}" value="${sel[p.id] || 1}"></label>` : `<button class="btn sm" type="button" data-etgerar="${p.id}">${I.tag} Criar código</button>`}
+    </div>`; };
+  const corpo = () => {
+    const ps = produtosOrdenados(), a = ps.filter(semFabrica), b = ps.filter(p => !semFabrica(p));
+    return `<div class="et-intro"><div class="et-ex"><svg id="etEx"></svg><small>Exemplo de etiqueta</small></div>
+      <div><b>Para que serve</b><p>Café, bolo, salgados e outros itens sem embalagem não têm código de barras. O sistema cria um código próprio para cada um. Imprima as etiquetas e deixe a folha no balcão: na hora da venda, é só escanear a etiqueta do produto.</p></div></div>
+      <label class="chk"><input type="checkbox" id="etPreco" ${comPreco ? 'checked' : ''}> Mostrar o preço na etiqueta</label>
+      <h4 class="et-h">Produtos sem código de fábrica</h4>
+      <div class="et-list">${a.map(linha).join('') || '<p class="small muted" style="padding:10px 0">Todos os produtos já têm código de fábrica.</p>'}</div>
+      ${b.length ? `<details class="et-mais" ${maisAberto ? 'open' : ''}><summary>Produtos com código de fábrica (${b.length}). Normalmente não precisam de etiqueta.</summary><div class="et-list">${b.map(linha).join('')}</div></details>` : ''}`;
+  };
   const { el, close } = modal({
-    title: 'Imprimir etiquetas', size: 'wide',
-    sub: 'Cole no produto, ou imprima uma folha e deixe no balcão para escanear o que não tem embalagem (café, bolo, salgados).',
-    body: corpo(),
-    foot: `<button class="btn" data-close>Cancelar</button><button class="btn primary" type="button" id="etOk">${I.printer} Imprimir</button>`,
+    title: 'Etiquetas de código', size: 'wide', body: corpo(),
+    foot: `<button class="btn" data-close>Cancelar</button><button class="btn primary" type="button" id="etOk">${I.printer} Imprimir etiquetas</button>`,
   });
-  const desenhar = () => { el.querySelector('.modal-b').innerHTML = corpo(); };
+  const exemplo = async () => {
+    try {
+      const JB = await carregarScript(BARCODE_LIB, 'JsBarcode'), s = el.querySelector('#etEx'); if (!s) return;
+      const p = produtosOrdenados().find(x => sel[x.id]) || produtosOrdenados().find(x => codDe(x));
+      const code = p ? codDe(p).codigo : '2900000000018';
+      JB(s, code, { format: eanValido(code) ? 'EAN13' : 'CODE128', height: 40, width: 1.6, fontSize: 12, margin: 2, text: undefined });
+      el.querySelector('.et-ex small').textContent = p ? `${p.nome}${comPreco ? ', ' + brl(p.precoVenda) : ''}` : 'Exemplo de etiqueta';
+    } catch (e) { }
+  };
+  const desenhar = () => { maisAberto = !!el.querySelector('.et-mais')?.open; el.querySelector('.modal-b').innerHTML = corpo(); exemplo(); };
+  exemplo();
   el.addEventListener('change', e => {
     const t = e.target;
-    if (t.id === 'etPreco') comPreco = t.checked;
-    if (t.dataset.et) { if (t.checked) sel[t.dataset.et] = +(el.querySelector(`[data-etn="${t.dataset.et}"]`)?.value) || 1; else delete sel[t.dataset.et]; }
+    if (t.id === 'etPreco') { comPreco = t.checked; exemplo(); }
+    if (t.dataset.et) { if (t.checked) sel[t.dataset.et] = +(el.querySelector(`[data-etn="${t.dataset.et}"]`)?.value) || 1; else delete sel[t.dataset.et]; exemplo(); }
   });
-  el.addEventListener('input', e => { const t = e.target; if (t.dataset.etn) { const n = Math.max(1, Math.min(99, Math.floor(+t.value || 1))); sel[t.dataset.etn] = n; el.querySelector(`[data-et="${t.dataset.etn}"]`).checked = true; } });
+  el.addEventListener('input', e => { const t = e.target; if (t.dataset.etn) { sel[t.dataset.etn] = Math.max(1, Math.min(99, Math.floor(+t.value || 1))); el.querySelector(`[data-et="${t.dataset.etn}"]`).checked = true; } });
   el.addEventListener('click', e => {
     const g = e.target.closest('[data-etgerar]');
     if (g) run(async () => { const p = prod(g.dataset.etgerar); const codigo = gerarCodigoInterno(); await salvarCodigos(p, [...(p.codigos || []), { codigo, tipo: 'unidade', qtd: 1, interno: true }]); sel[p.id] = 1; desenhar(); toast(`Código criado para ${p.nome}`, 'ok'); });
     if (e.target.closest('#etOk')) run(async () => {
-      const lista = Object.entries(sel).map(([id, n]) => { const p = prod(id); const c = p && ((p.codigos || []).find(x => (+x.qtd || 1) === 1) || (p.codigos || [])[0]); return p && c ? { p, c, n } : null; }).filter(Boolean);
+      const lista = Object.entries(sel).map(([id, n]) => { const p = prod(id), c = p && codDe(p); return p && c ? { p, c, n } : null; }).filter(Boolean);
       if (!lista.length) throw new Error('Marque pelo menos um produto com código.');
       await imprimirEtiquetas(lista, comPreco); close();
     });
@@ -1895,6 +2138,13 @@ const A = {
   entQtd: d => { const it = entrada?.itens[+d.i]; if (!it) return; it.leituras += +d.d; it.unidades = null; if (it.leituras <= 0) entrada.itens.splice(+d.i, 1); salvarEntradaLocal(); scanAtual?.refresh(); },
   entVinc: d => { const it = entrada?.itens[+d.i]; if (it) vincularEntrada(it); },
   entRevisar: () => { scanAtual?.close(); revisarEntrada(); },
+  entDescartar: () => confirmar('Descartar tudo o que foi lido? Nada entra no estoque.', { titulo: 'Descartar leitura', ok: 'Descartar' }).then(ok => { if (ok) { entrada = null; salvarEntradaLocal(); render(); } }),
+  criarCodigo: d => run(async () => {
+    const p = prod(d.id); if (!p) return;
+    const codigo = gerarCodigoInterno();
+    await salvarCodigos(p, [...(p.codigos || []), { codigo, tipo: 'unidade', qtd: 1, interno: true }]);
+    toast(`Código ${codigo} criado para ${p.nome}. Imprima em Etiquetas de código.`, 'ok'); render();
+  }),
   cartQtd: d => {
     const it = cart.itens[+d.i]; if (!it) return;
     if (+d.d > 0 && dispDe(it.produtoId) - noCarrinho(it.produtoId) <= 0) return toast('Não há mais unidades em estoque', 'bad');
